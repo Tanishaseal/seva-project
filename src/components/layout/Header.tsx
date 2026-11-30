@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
+import styles from "./Header.module.css";
 
 export function Header() {
   return (
@@ -25,14 +26,14 @@ export function Header() {
         </div>
 
         {/* Center: Organization Typography in the exact middle */}
-        <div className="flex min-w-0 flex-1 flex-col items-center justify-center px-1 py-0.5 text-center my-auto">
-          <h1 className="font-serif font-extrabold tracking-wide text-[#7a0c0e] text-[12px] leading-tight sm:text-lg md:text-2xl lg:text-3xl xl:text-4xl drop-shadow-2xs">
+        <div className={styles.branding}>
+          <h1 className={styles.title}>
             SEVA PRATISHTHAN
           </h1>
-          <p className="mt-0.5 font-serif font-semibold tracking-wider text-[#7a0c0e] text-[9px] leading-tight sm:text-sm md:text-base lg:text-lg xl:text-xl">
+          <p className={styles.subtitle}>
             DAKSHIN KALIKATA
           </p>
-          <p className="mt-0.5 font-serif font-semibold tracking-wider text-[#7a0c0e] text-[9px] leading-tight sm:text-sm md:text-base lg:text-lg xl:text-xl">
+          <p className={styles.subtitle}>
             KRIRA O SANSKRITI PARISHAD
           </p>
         </div>

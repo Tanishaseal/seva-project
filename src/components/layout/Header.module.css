@@ -1,0 +1,26 @@
+.branding {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  padding: 0.25rem;
+  text-align: center;
+  color: #7a0c0e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.title {
+  margin: 0;
+  font-size: clamp(1rem, 7cqw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.015em;
+}
+.subtitle {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.6875rem, 4.1cqw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.025em;
+}
+@media (min-width: 640px) {
+  .subtitle { font-size: clamp(1rem, 4.1cqw, 2.25rem); }
+}

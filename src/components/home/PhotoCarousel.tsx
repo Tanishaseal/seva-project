@@ -24,14 +24,12 @@ const TRANSITION_MS = 600;
 
 export function PhotoCarousel() {
   const [position, setPosition] = useState({ index: 1, animate: false });
-  const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const moving = useRef(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const activeIndex = (position.index - 1 + photos.length) % photos.length;
-  const playing = !focused && !hovered && !hidden && !reducedMotion;
+  const playing = !hidden;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -87,23 +85,15 @@ export function PhotoCarousel() {
       aria-roledescription="carousel"
       aria-describedby="photo-carousel-instructions"
       tabIndex={0}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
           move(event.key === "ArrowRight" ? 1 : -1);
         }
       }}
-      onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setHovered(true);
-      }}
-      onPointerLeave={() => setHovered(false)}
     >
       <p id="photo-carousel-instructions" className="sr-only">
-        Photos advance every three seconds. Hover or focus the slideshow to pause.
+        Photos advance automatically every three seconds.
         Use the left and right arrow keys or swipe to change photos.
       </p>
       <div

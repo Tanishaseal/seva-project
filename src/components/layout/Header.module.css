@@ -9,18 +9,18 @@
 }
 .title {
   margin: 0;
-  font-size: clamp(1rem, 7cqw, 4rem);
+  font-size: clamp(1rem, 6cqw, 3.5rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: 0.015em;
 }
 .subtitle {
   margin: 0.25rem 0 0;
-  font-size: clamp(0.6875rem, 4.1cqw, 2.25rem);
+  font-size: clamp(0.6875rem, 3.6cqw, 2rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: 0.025em;
 }
 @media (min-width: 640px) {
-  .subtitle { font-size: clamp(1rem, 4.1cqw, 2.25rem); }
+  .subtitle { font-size: clamp(1rem, 3.6cqw, 2rem); }
 }

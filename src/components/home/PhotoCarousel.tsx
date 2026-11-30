@@ -24,14 +24,27 @@ const TRANSITION_MS = 600;
 
 export function PhotoCarousel() {
   const [position, setPosition] = useState({ index: 1, animate: false });
-  const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const moving = useRef(false);
+  const carousel = useRef<HTMLElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const activeIndex = (position.index - 1 + photos.length) % photos.length;
-  const playing = !paused && !hovered && !hidden && !reducedMotion;
+  const playing = !focused && !hovered && !hidden && !reducedMotion;
+
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const syncHeight = () => {
+      carousel.current?.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+    syncHeight();
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -80,37 +93,35 @@ export function PhotoCarousel() {
     return () => window.clearInterval(timer);
   }, [playing, move]);
 
-  function selectPhoto(index: number) {
-    setPaused(true);
-    if (moving.current) return;
-    moving.current = !reducedMotion;
-    setPosition({ index: index + 1, animate: !reducedMotion });
-  }
-
   return (
     <section
+      ref={carousel}
       className={styles.carousel}
       aria-label="Seva Pratishthan photo highlights"
       aria-roledescription="carousel"
-      onFocusCapture={(event) => {
-        if (!(event.target instanceof HTMLElement) || !event.target.hasAttribute("data-playback")) {
-          setPaused(true);
-        }
+      aria-describedby="photo-carousel-instructions"
+      tabIndex={0}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault();
-          setPaused(true);
           move(event.key === "ArrowRight" ? 1 : -1);
         }
       }}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
     >
+      <p id="photo-carousel-instructions" className="sr-only">
+        Photos advance every three seconds. Hover or focus the slideshow to pause.
+        Use the left and right arrow keys or swipe to change photos.
+      </p>
       <div
         className={styles.viewport}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setHovered(true);
-        }}
-        onPointerLeave={() => setHovered(false)}
         onTouchStart={(event) => {
           const touch = event.touches[0];
           touchStart.current = { x: touch.clientX, y: touch.clientY };
@@ -123,7 +134,6 @@ export function PhotoCarousel() {
           const dy = touch.clientY - touchStart.current.y;
           touchStart.current = null;
           if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-            setPaused(true);
             move(dx < 0 ? 1 : -1);
           }
         }}
@@ -156,7 +166,7 @@ export function PhotoCarousel() {
                     src={photo.src}
                     alt={clone ? "" : photo.alt}
                     fill
-                    sizes="(max-width: 1152px) 100vw, 1120px"
+                    sizes="100vw"
                     loading={Math.abs(index - position.index) <= 1 ? "eager" : "lazy"}
                     fetchPriority={index === 1 ? "high" : "auto"}
                     className={styles.image}
@@ -169,41 +179,29 @@ export function PhotoCarousel() {
         </div>
       </div>
 
-      <div className={styles.controls}>
-        <div className={styles.buttons}>
-          <button type="button" onClick={() => { setPaused(true); move(-1); }} aria-label="Previous photo">
-            Previous
-          </button>
-          <button
-            type="button"
-            data-playback
-            onClick={() => setPaused(!paused)}
-            disabled={reducedMotion}
-            aria-label={reducedMotion ? "Autoplay disabled for reduced motion" : paused ? "Play slideshow" : "Pause slideshow"}
-          >
-            {reducedMotion ? "Paused" : paused ? "Play" : "Pause"}
-          </button>
-          <button type="button" onClick={() => { setPaused(true); move(1); }} aria-label="Next photo">
-            Next
-          </button>
-        </div>
-        <div className={styles.dots} role="group" aria-label="Choose a photo">
-          {photos.map((photo, index) => (
-            <button
-              key={photo.src}
-              type="button"
-              aria-label={`Go to photo ${index + 1}`}
-              aria-current={activeIndex === index ? "true" : undefined}
-              onClick={() => selectPhoto(index)}
-            >
-              <span />
-            </button>
-          ))}
-        </div>
-        <p className={styles.counter} aria-live={playing ? "off" : "polite"} aria-atomic="true">
-          Photo {activeIndex + 1} of {photos.length}
-        </p>
-      </div>
+      <button
+        className={`${styles.arrow} ${styles.previous}`}
+        type="button"
+        onClick={() => move(-1)}
+        aria-label="Previous photo"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+          <path d="m15 5-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <button
+        className={`${styles.arrow} ${styles.next}`}
+        type="button"
+        onClick={() => move(1)}
+        aria-label="Next photo"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      <p className="sr-only" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+        Photo {activeIndex + 1} of {photos.length}
+      </p>
     </section>
   );
 }

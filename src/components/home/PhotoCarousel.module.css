@@ -1,23 +1,25 @@
 .carousel {
-  width: calc(100% - 2rem);
-  max-width: 70rem;
-  min-width: 0;
-  margin: 1.5rem auto 0;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(100svh - var(--site-header-height, 12rem));
+  min-height: 8rem;
+  flex-shrink: 0;
   overflow: hidden;
-  border: 2px solid #7a0c0e;
-  border-radius: 1rem;
-  background: #fff;
-  box-shadow: 0 8px 28px rgb(93 9 10 / 10%);
+  border-top: 6px solid #7a0c0e;
+  border-bottom: 6px solid #7a0c0e;
+  background: #1c1917;
 }
 
 .viewport {
+  height: 100%;
   overflow: hidden;
-  background: #f5ede3;
   touch-action: pan-y pinch-zoom;
 }
 
 .track {
   display: flex;
+  height: 100%;
   transition-property: transform;
   transition-timing-function: ease-in-out;
 }
@@ -25,9 +27,7 @@
 .slide {
   flex: 0 0 100%;
   min-width: 0;
-  aspect-ratio: 4 / 3;
-  max-height: 38rem;
-  padding: 0.5rem;
+  height: 100%;
 }
 
 .imageFrame {
@@ -37,93 +37,43 @@
 }
 
 .image {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem 1rem;
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4vw, 64px);
+  height: clamp(52px, 5vw, 80px);
   padding: 0.5rem;
-  border-top: 1px solid #e2d4c0;
-}
-
-.buttons, .dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.buttons {
-  gap: 0.5rem;
-}
-
-.buttons button {
-  min-height: 44px;
-  min-width: 60px;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #e2d4c0;
-  border-radius: 0.5rem;
-  color: #7a0c0e;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.buttons button:hover {
-  background: #f5ede3;
-}
-
-.buttons button:disabled {
-  color: #64748b;
-  cursor: default;
-}
-
-.controls button {
+  border: 0;
+  border-radius: 0.25rem;
+  background: rgb(0 0 0 / 45%);
+  color: #fff;
   cursor: pointer;
 }
 
-.controls button:focus-visible {
-  outline: 2px solid #7a0c0e;
-  outline-offset: 2px;
+.arrow:hover {
+  background: rgb(0 0 0 / 70%);
 }
 
-.dots {
-  flex-wrap: wrap;
+.arrow svg {
+  width: 100%;
+  max-width: 36px;
+  height: 36px;
 }
 
-.dots button {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 44px;
-}
+.previous { left: clamp(0.5rem, 2vw, 2rem); }
+.next { right: clamp(0.5rem, 2vw, 2rem); }
 
-.dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c4b5a3;
-}
-
-.dots button[aria-current="true"] span {
-  background: #7a0c0e;
-  box-shadow: 0 0 0 3px #f5ede3;
-}
-
-.counter {
-  margin: 0;
-  color: #475569;
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-
-@media (min-width: 640px) {
-  .carousel { margin-top: 2rem; }
-  .slide { aspect-ratio: 16 / 9; padding: 0.75rem; }
-  .controls { justify-content: space-between; padding: 0.75rem 1rem; }
+.carousel:focus-visible,
+.arrow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
 }
 
 @media (prefers-reduced-motion: reduce) {

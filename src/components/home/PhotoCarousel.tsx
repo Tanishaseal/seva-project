@@ -29,22 +29,9 @@ export function PhotoCarousel() {
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const moving = useRef(false);
-  const carousel = useRef<HTMLElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const activeIndex = (position.index - 1 + photos.length) % photos.length;
   const playing = !focused && !hovered && !hidden && !reducedMotion;
-
-  useEffect(() => {
-    const header = document.querySelector("header");
-    if (!header) return;
-    const syncHeight = () => {
-      carousel.current?.style.setProperty("--site-header-height", `${header.getBoundingClientRect().height}px`);
-    };
-    syncHeight();
-    const observer = new ResizeObserver(syncHeight);
-    observer.observe(header);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -95,7 +82,6 @@ export function PhotoCarousel() {
 
   return (
     <section
-      ref={carousel}
       className={styles.carousel}
       aria-label="Seva Pratishthan photo highlights"
       aria-roledescription="carousel"

@@ -2,8 +2,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: calc(100svh - var(--site-header-height, 12rem));
-  min-height: 8rem;
+  aspect-ratio: 872.5 / 600;
   flex-shrink: 0;
   overflow: hidden;
   border-top: 6px solid #7a0c0e;

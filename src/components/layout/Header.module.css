@@ -38,17 +38,17 @@
 .bannerContent {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(3.5rem, 16vw, 5.5rem) minmax(0, 1fr) clamp(3.5rem, 16vw, 5.5rem);
-  align-items: center;
-  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem 1rem;
   min-height: 9rem;
   max-width: 100rem;
   margin-inline: auto;
-  padding: 1rem 0.75rem;
+  padding: 1.25rem 1rem;
 }
 
 .medallion {
-  width: 100%;
+  width: clamp(6.75rem, 28vw, 10rem);
   aspect-ratio: 1;
   overflow: hidden;
   border: 3px solid transparent;
@@ -58,13 +58,15 @@
   box-shadow: 0 5px 10px rgb(58 37 15 / 16%);
 }
 
-.logoFrame { justify-self: center; }
+.logoFrame { grid-column: 1; grid-row: 2; justify-self: center; }
 .logo, .portrait { display: block; width: 100%; height: 100%; object-fit: contain; }
 .logo { border: 1px solid #dec995; border-radius: 50%; padding: 3px; background: #fffdf7; }
 .portraitFrame { background: linear-gradient(#f5e6c9, #e9cfa0) padding-box, linear-gradient(145deg, #efc75f, #aa7820) border-box; }
 .portrait { object-position: bottom; border: 1px solid #e0bd79; border-radius: 50%; }
 
 .branding {
+  grid-column: 1 / -1;
+  grid-row: 1;
   container-type: inline-size;
   min-width: 0;
   text-align: center;
@@ -73,7 +75,7 @@
 .title {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1rem, 6.8cqw, 3.25rem);
+  font-size: clamp(1.5rem, 6.8cqw, 3.25rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: 0.01em;
@@ -86,39 +88,50 @@
 }
 .subtitle {
   margin: 0.2rem 0 0;
-  font-size: clamp(0.5625rem, 3.6cqw, 1.25rem);
+  font-size: clamp(0.875rem, 5.3cqw, 2.25rem);
   font-weight: 650;
   line-height: 1.3;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.015em;
 }
 
-.founder { display: grid; justify-items: center; min-width: 0; }
+.founder { display: grid; grid-template-columns: minmax(0, 1fr); grid-column: 2; grid-row: 2; justify-items: center; min-width: 0; }
 .founderLabel {
   position: relative;
-  width: calc(100% + 0.75rem);
+  width: max-content;
+  justify-self: end;
   margin: -0.25rem 0 0;
-  padding: 0.35rem 0.25rem;
+  padding: 0.5rem 0.875rem;
   border: 1px solid #c99b3b;
   border-radius: 999px;
   background: #7a0c0e;
   color: #ffe7a4;
-  font-size: 0.5625rem;
+  font-size: clamp(0.6875rem, 1vw, 0.875rem);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
-  text-wrap: balance;
+  white-space: nowrap;
   box-shadow: 0 3px 6px rgb(58 37 15 / 20%);
 }
 
 @media (min-width: 640px) {
   .bannerContent {
-    grid-template-columns: clamp(7rem, 13vw, 9rem) minmax(0, 1fr) clamp(7rem, 13vw, 9rem);
-    gap: clamp(1.25rem, 3vw, 3rem);
-    min-height: 12rem;
     padding: 1.25rem clamp(1.5rem, 3vw, 3rem);
   }
   .banner::before, .banner::after { width: 30px; height: 30px; }
   .medallion { border-width: 4px; padding: 5px; }
   .divider { margin-block: 0.75rem; }
-  .founderLabel { width: calc(100% + 1.5rem); padding: 0.4rem 0.5rem; font-size: clamp(0.625rem, 0.9vw, 0.75rem); }
+  .founderLabel { justify-self: center; }
+}
+
+@media (min-width: 900px) {
+  .bannerContent {
+    grid-template-columns: clamp(10rem, 18vw, 14.5rem) minmax(0, 1fr) clamp(10rem, 18vw, 14.5rem);
+    align-items: center;
+    column-gap: clamp(1rem, 2vw, 2rem);
+    padding-block: 1.5rem;
+  }
+  .medallion { width: clamp(9.5rem, 16vw, 13rem); }
+  .logoFrame { grid-column: 1; grid-row: 1; }
+  .branding { grid-column: 2; grid-row: 1; }
+  .founder { grid-column: 3; grid-row: 1; }
 }

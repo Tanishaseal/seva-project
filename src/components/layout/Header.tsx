@@ -3,6 +3,7 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import styles from "./Header.module.css";
+import founderPortrait from "../../../public/dad-new.png";
 
 export function Header() {
   return (
@@ -41,13 +42,12 @@ export function Header() {
         {/* Right side: Dad Image larger and center-aligned with founder text below */}
         <div className="flex w-[72px] shrink-0 items-end justify-center self-end pr-2 leading-none sm:w-[200px] sm:pr-5 md:w-[230px] md:pr-7">
           <Image
-            src="/dad.png"
+            src={founderPortrait}
             alt="Sri Ajay Kumar Das (Founder)"
-            width={362}
-            height={470}
+            sizes="(max-width: 639px) 64px, 168px"
             preload
             quality={100}
-            className="block h-18 w-auto object-contain object-bottom align-bottom drop-shadow-2xs sm:h-24 md:h-28 lg:h-32 xl:h-36"
+            className="block h-18 w-auto max-w-full object-contain object-bottom align-bottom drop-shadow-2xs sm:h-24 md:h-28 lg:h-32 xl:h-36"
           />
         </div>
       </div>

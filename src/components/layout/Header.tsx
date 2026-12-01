@@ -1,13 +1,21 @@
 import Image from "next/image";
+import { Satisfy } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import styles from "./Header.module.css";
 import founderPortrait from "../../../public/dad-new.png";
 
+const satisfy = Satisfy({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-satisfy",
+});
+
 export function Header() {
   return (
     <header className={styles.header}>
-      <div className={styles.banner}>
+      <div className={`${styles.banner} ${satisfy.variable}`}>
         <svg className={styles.ornament} viewBox="0 0 500 500" fill="none" aria-hidden="true" focusable="false">
           <circle cx="250" cy="250" r="230" strokeDasharray="6 5" />
           <circle cx="250" cy="250" r="205" />
@@ -23,7 +31,7 @@ export function Header() {
               alt="Seva Pratishthan logo"
               width={449}
               height={510}
-              sizes="(max-width: 639px) 108px, (max-width: 899px) 144px, 208px"
+              sizes="(max-width: 752px) 17vw, 128px"
               preload
               quality={95}
               className={styles.logo}
@@ -42,7 +50,7 @@ export function Header() {
               <Image
                 src={founderPortrait}
                 alt={siteConfig.founder}
-                sizes="(max-width: 639px) 108px, (max-width: 899px) 144px, 208px"
+                sizes="(max-width: 752px) 17vw, 128px"
                 preload
                 quality={100}
                 className={styles.portrait}

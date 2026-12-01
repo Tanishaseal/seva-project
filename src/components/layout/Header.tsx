@@ -31,7 +31,7 @@ export function Header() {
               alt="Seva Pratishthan logo"
               width={449}
               height={510}
-              sizes="(max-width: 346px) 52px, (max-width: 586px) 15vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
+              sizes="(max-width: 375px) 60px, (max-width: 550px) 16vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
               preload
               quality={95}
               className={styles.logo}
@@ -50,7 +50,7 @@ export function Header() {
               <Image
                 src={founderPortrait}
                 alt={siteConfig.founder}
-                sizes="(max-width: 346px) 52px, (max-width: 586px) 15vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
+                sizes="(max-width: 375px) 60px, (max-width: 550px) 16vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
                 preload
                 quality={100}
                 className={styles.portrait}

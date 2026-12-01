@@ -6,7 +6,7 @@ export function AboutUs() {
     <section id="about-us" className={styles.section} aria-labelledby="about-us-heading">
       <div className={styles.layout}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Devoted in human service since 1974</p>
+          <p className={styles.eyebrow}>Devoted in social services once 1974</p>
           <h2 id="about-us-heading" className={styles.heading}>ABOUT US</h2>
           <div className={styles.copy}>
             <p className={styles.lead}>
@@ -25,7 +25,7 @@ export function AboutUs() {
             <p>
               With the aim of further strengthening and expanding this stream of
               social welfare and all-round development, we have now undertaken
-              <strong> four important projects</strong>. The main objective of
+              <strong> some important projects</strong>. The main objective of
               these projects is to build an advanced and humane society through
               rural development, expansion of education, skill enhancement,
               employment generation, health services and economic self-reliance.

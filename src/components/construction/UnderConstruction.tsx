@@ -9,12 +9,12 @@ interface UnderConstructionProps {
 }
 
 export function UnderConstruction({
-  heading = "Website Under Construction",
-  message = siteConfig.message,
+  heading = "Page Under Construction",
+  message = "We are preparing this page to share more about our work and service to the community. Please check back soon.",
   brandName = siteConfig.name,
 }: UnderConstructionProps) {
   return (
-    <section className="relative flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-8 sm:py-16 md:py-20">
+    <section className="relative flex w-full flex-1 flex-col items-center justify-center px-6 py-12 sm:px-8 sm:py-16 md:py-20">
       {/* Background ambient lighting effects in light, soft blue tones */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -46,10 +46,10 @@ export function UnderConstruction({
           <div className="group relative flex items-center justify-center rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-slate-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-slate-300/60 sm:p-8">
             <Image
               src="/seva-logo.png"
-              alt="Seva Project Emblem"
+              alt="Seva folded-hands emblem"
               width={260}
               height={260}
-              priority
+              preload
               quality={100}
               className="h-auto w-44 object-contain transition-transform duration-300 group-hover:scale-105 sm:w-56 md:w-64"
             />

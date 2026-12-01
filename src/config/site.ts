@@ -33,9 +33,10 @@ export const siteConfig: SiteConfig = {
     "Our official website is currently under construction as we prepare our digital platform to serve the community. We are working hard behind the scenes to launch soon.",
   year: new Date().getFullYear(),
   navLinks: [
-    { label: "Home & About Us", href: "/" },
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Activities and Projects", href: "/activities-and-projects" },
     { label: "Contact Us", href: "/contact" },
-    { label: "Newsletter", href: "/newsletter" },
   ],
 };

@@ -1,26 +1,124 @@
+.header {
+  position: relative;
+  width: 100%;
+  box-shadow: 0 3px 10px rgb(74 36 15 / 12%);
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 7px solid #7a0c0e;
+  background: #faf5eb;
+}
+
+.banner::before, .banner::after {
+  position: absolute;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  border-top: 1px solid #d8b56c;
+  content: "";
+}
+.banner::before { left: 10px; border-left: 1px solid #d8b56c; }
+.banner::after { right: 10px; border-right: 1px solid #d8b56c; }
+
+.ornament {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(19rem, 58vw, 39rem);
+  height: auto;
+  transform: translate(-50%, -50%);
+  stroke: #a63d31;
+  stroke-width: 1;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.bannerContent {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 16vw, 5.5rem) minmax(0, 1fr) clamp(3.5rem, 16vw, 5.5rem);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 9rem;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: 1rem 0.75rem;
+}
+
+.medallion {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(#fffdf7, #fffdf7) padding-box, linear-gradient(145deg, #ebc667, #b58b28 55%, #7a0c0e) border-box;
+  padding: 4px;
+  box-shadow: 0 5px 10px rgb(58 37 15 / 16%);
+}
+
+.logoFrame { justify-self: center; }
+.logo, .portrait { display: block; width: 100%; height: 100%; object-fit: contain; }
+.logo { border: 1px solid #dec995; border-radius: 50%; padding: 3px; background: #fffdf7; }
+.portraitFrame { background: linear-gradient(#f5e6c9, #e9cfa0) padding-box, linear-gradient(145deg, #efc75f, #aa7820) border-box; }
+.portrait { object-position: bottom; border: 1px solid #e0bd79; border-radius: 50%; }
+
 .branding {
   container-type: inline-size;
-  flex: 1;
   min-width: 0;
-  padding: 0.25rem;
   text-align: center;
   color: #7a0c0e;
-  font-family: Georgia, "Times New Roman", serif;
 }
 .title {
   margin: 0;
-  font-size: clamp(1rem, 6cqw, 3.5rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 6.8cqw, 3.25rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: 0.015em;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+}
+.divider {
+  width: 72%;
+  height: 1px;
+  margin: 0.5rem auto;
+  background: linear-gradient(90deg, transparent, #cfa34a 30%, #cfa34a 70%, transparent);
 }
 .subtitle {
-  margin: 0.25rem 0 0;
-  font-size: clamp(0.6875rem, 3.6cqw, 2rem);
-  font-weight: 700;
-  line-height: 1.12;
+  margin: 0.2rem 0 0;
+  font-size: clamp(0.5625rem, 3.6cqw, 1.25rem);
+  font-weight: 650;
+  line-height: 1.3;
   letter-spacing: 0.025em;
 }
+
+.founder { display: grid; justify-items: center; min-width: 0; }
+.founderLabel {
+  position: relative;
+  width: calc(100% + 0.75rem);
+  margin: -0.25rem 0 0;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid #c99b3b;
+  border-radius: 999px;
+  background: #7a0c0e;
+  color: #ffe7a4;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 3px 6px rgb(58 37 15 / 20%);
+}
+
 @media (min-width: 640px) {
-  .subtitle { font-size: clamp(1rem, 3.6cqw, 2rem); }
+  .bannerContent {
+    grid-template-columns: clamp(7rem, 13vw, 9rem) minmax(0, 1fr) clamp(7rem, 13vw, 9rem);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    min-height: 12rem;
+    padding: 1.25rem clamp(1.5rem, 3vw, 3rem);
+  }
+  .banner::before, .banner::after { width: 30px; height: 30px; }
+  .medallion { border-width: 4px; padding: 5px; }
+  .divider { margin-block: 0.75rem; }
+  .founderLabel { width: calc(100% + 1.5rem); padding: 0.4rem 0.5rem; font-size: clamp(0.625rem, 0.9vw, 0.75rem); }
 }

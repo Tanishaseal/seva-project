@@ -23,7 +23,7 @@ export const siteConfig: SiteConfig = {
   orgFullName: "Dakshin Kalikata Krira O Sanskriti Parishad",
   subName: "(Seva Pratishthan)",
   tagline: "Devoted in Human Service • ESTD. 1974",
-  founder: "Sri Ajay Kumar Das (Founder)",
+  founder: "Founder Sri Ajay Kumar Das",
   established: "1974",
   title: "Website Under Construction | Dakshin Kalikata Krira O Sanskriti Parishad",
   description:

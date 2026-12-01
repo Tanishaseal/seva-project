@@ -23,7 +23,7 @@ export function Header() {
               alt="Seva Pratishthan logo"
               width={449}
               height={510}
-              sizes="(max-width: 899px) 160px, 208px"
+              sizes="(max-width: 639px) 108px, (max-width: 899px) 144px, 208px"
               preload
               quality={95}
               className={styles.logo}
@@ -42,7 +42,7 @@ export function Header() {
               <Image
                 src={founderPortrait}
                 alt={siteConfig.founder}
-                sizes="(max-width: 899px) 160px, 208px"
+                sizes="(max-width: 639px) 108px, (max-width: 899px) 144px, 208px"
                 preload
                 quality={100}
                 className={styles.portrait}

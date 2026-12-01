@@ -1,21 +1,21 @@
 import Image from "next/image";
-import { Satisfy } from "next/font/google";
+import { Oswald } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import styles from "./Header.module.css";
 import founderPortrait from "../../../public/dad-new.png";
 
-const satisfy = Satisfy({
+const oswald = Oswald({
   weight: "400",
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-satisfy",
+  variable: "--font-oswald",
 });
 
 export function Header() {
   return (
     <header className={styles.header}>
-      <div className={`${styles.banner} ${satisfy.variable}`}>
+      <div className={`${styles.banner} ${oswald.variable}`}>
         <svg className={styles.ornament} viewBox="0 0 500 500" fill="none" aria-hidden="true" focusable="false">
           <circle cx="250" cy="250" r="230" strokeDasharray="6 5" />
           <circle cx="250" cy="250" r="205" />

@@ -1,0 +1,37 @@
+.serviceStrip {
+  overflow: hidden;
+  width: 100%;
+  padding-block: 0.4rem;
+  background: #7a0c0e;
+  color: #ffe45c;
+}
+
+.serviceTrack {
+  width: 100%;
+  animation: service-scroll 22s linear infinite;
+}
+
+.serviceMessage {
+  width: max-content;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: translateX(-100%);
+}
+
+@keyframes service-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + 20rem)); }
+}
+
+@media (max-width: 639px) {
+  .serviceTrack { animation-duration: 14s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceTrack { animation: none; }
+  .serviceMessage { margin-inline: auto; transform: none; }
+}

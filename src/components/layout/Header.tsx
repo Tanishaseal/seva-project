@@ -6,7 +6,7 @@ import styles from "./Header.module.css";
 import founderPortrait from "../../../public/dad-new.png";
 
 const oswald = Oswald({
-  weight: "400",
+  weight: "700",
   subsets: ["latin"],
   display: "swap",
   variable: "--font-oswald",

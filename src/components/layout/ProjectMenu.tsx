@@ -31,7 +31,7 @@ export function ProjectMenu({ onNavigate }: { onNavigate: () => void }) {
           if (openedByHover.current) { openedByHover.current = false; setExpanded(true); }
           else setExpanded(value => !value);
         }}>
-        Activities and Projects
+        <span>Activities and Projects</span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg>
       </button>
       <div id={id} className={styles.projectPanel} data-open={expanded} inert={!expanded}>

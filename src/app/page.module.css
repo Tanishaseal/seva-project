@@ -26,6 +26,7 @@
 }
 
 .shimmer {
+  font-variant-numeric: lining-nums;
   color: #fff5c2;
   background: linear-gradient(110deg, #ffe45c 15%, #fff 35%, #fff5c2 45%, #ffe45c 65%);
   background-size: 250% 100%;

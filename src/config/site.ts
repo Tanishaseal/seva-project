@@ -25,9 +25,9 @@ export const siteConfig: SiteConfig = {
   tagline: "Devoted in Human Service • ESTD. 1974",
   founder: "Founder Sri Ajay Kumar Das",
   established: "1974",
-  title: "Website Under Construction | Dakshin Kalikata Krira O Sanskriti Parishad",
+  title: "SEVA PRATISHTHAN | DAKSHIN KALIKATA KRIRA O SANSKRITI PARISHAD",
   description:
-    "Official website of Dakshin Kalikata Krira O Sanskriti Parishad (Seva Pratishthan) - Devoted in Human Service since 1974.",
+    "Explore Seva Pratishthan’s projects and initiatives in education, healthcare, rural development, skill training, sports, culture and social welfare. Serving communities since 1974.",
   statusText: "In Active Development",
   message:
     "Our official website is currently under construction as we prepare our digital platform to serve the community. We are working hard behind the scenes to launch soon.",

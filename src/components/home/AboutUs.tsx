@@ -7,7 +7,7 @@ export function AboutUs() {
       <div className={styles.layout}>
         <div className={styles.content}>
           <p className={styles.eyebrow}>Devoted in social services once 1974</p>
-          <h2 id="about-us-heading" className={styles.heading}>ABOUT US</h2>
+          <h2 id="about-us-heading" className={styles.heading}>HOME</h2>
           <div className={styles.copy}>
             <p className={styles.lead}>
               Established in 1974, the Dakshin Kalikata Krira O Sanskriti Parishad,

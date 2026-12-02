@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import styles from "./Navbar.module.css";
+import { ProjectMenu } from "./ProjectMenu";
 
 /**
  * Responsive navigation bar rendered beneath the organization header banner.
@@ -34,6 +35,7 @@ export function Navbar() {
 
   function links() {
     return siteConfig.navLinks.map((link) => {
+      if (link.href === "/activities-and-projects") return <ProjectMenu key={link.href} onNavigate={() => drawer.current?.close()} />;
       const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
       return (
         <Link
@@ -76,7 +78,7 @@ export function Navbar() {
         onClose={() => setOpen(false)}
         onKeyDown={(event) => {
           if (event.key !== "Tab") return;
-          const controls = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+          const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter(element => !element.closest("[inert]"));
           const first = controls[0];
           const last = controls[controls.length - 1];
           if (event.shiftKey && document.activeElement === first) {

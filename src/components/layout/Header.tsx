@@ -49,14 +49,16 @@ export function Header() {
             <div className={`${styles.medallion} ${styles.portraitFrame}`}>
               <Image
                 src={founderPortrait}
-                alt={siteConfig.founder}
+                alt={`${siteConfig.founder}, Founder`}
                 sizes="(max-width: 375px) 60px, (max-width: 550px) 16vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
                 preload
                 quality={100}
                 className={styles.portrait}
               />
             </div>
-            <p className={styles.founderLabel}>{siteConfig.founder}</p>
+            <p className={styles.founderLabel}>
+              <span>{siteConfig.founder}</span>{" "}<span className={styles.founderRole}>Founder</span>
+            </p>
           </div>
         </div>
       </div>

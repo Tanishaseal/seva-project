@@ -13,7 +13,7 @@ export default function Home() {
         <div className={styles.serviceTrack}>
           <p className={`${styles.serviceMessage} ${serviceFont.className}`}>
             <span className={styles.sparkle} aria-hidden="true">✦</span>
-            <span className={styles.shimmer}>15 YEARS OF SERVICE</span>
+            <span className={styles.shimmer}>53 YEARS OF SERVICE TO THE SOCIETY</span>
             <span className={styles.sparkle} aria-hidden="true">✦</span>
           </p>
         </div>

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { projects } from "@/config/projects";
@@ -8,14 +7,6 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.grid}>
-        <div className={styles.identity}>
-          <Link href="/" className={styles.brand}>
-            <Image src="/logo.png" alt="Seva Pratishthan home" width={449} height={510} sizes="48px" className={styles.logo} />
-            <span><strong>SEVA PRATISHTHAN</strong><span>{siteConfig.orgFullName}</span></span>
-          </Link>
-          <p className={styles.motto}>&ldquo;SEVA KARMA, SEVA DHARMA&rdquo;</p>
-          <p>Serving communities since {siteConfig.established} through education, health, culture and social welfare.</p>
-        </div>
         <nav aria-label="Footer navigation">
           <h2>Explore</h2>
           <ul>{siteConfig.navLinks.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>

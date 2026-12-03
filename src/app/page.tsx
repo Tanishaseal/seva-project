@@ -17,7 +17,7 @@ export default function Home() {
       </div>
     </section>
     <div className={styles.tagline} data-loaded={loaded}>
-      <p>SEVA KARMA, SEVA DHARMA</p>
+      <p>&ldquo;SEVA KARMA, SEVA DHARMA&rdquo;</p>
     </div>
     </>
   );

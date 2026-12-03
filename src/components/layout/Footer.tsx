@@ -10,7 +10,7 @@ export function Footer() {
       <div className={styles.grid}>
         <div className={styles.identity}>
           <Link href="/" className={styles.brand}>
-            <Image src="/logo.png" alt="Seva Pratishthan home" width={449} height={510} sizes="72px" className={styles.logo} />
+            <Image src="/logo.png" alt="Seva Pratishthan home" width={449} height={510} sizes="48px" className={styles.logo} />
             <span><strong>SEVA PRATISHTHAN</strong><span>{siteConfig.orgFullName}</span></span>
           </Link>
           <p className={styles.motto}>&ldquo;SEVA KARMA, SEVA DHARMA&rdquo;</p>

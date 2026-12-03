@@ -1,67 +1,33 @@
-.serviceStrip {
-  overflow: hidden;
+.hero {
+  position: relative;
   width: 100%;
-  container-type: inline-size;
-  padding-block: 0.4rem;
-  background: #7a0c0e;
-  color: #ffe45c;
+  overflow: hidden;
+  border-top: 2px solid #7a0c0e;
+  border-bottom: 2px solid #b88a51;
+  background: #302922;
+  animation: reveal 2.4s ease-out both;
 }
-
-.serviceTrack {
-  width: max-content;
-  animation: service-scroll 22s linear infinite;
-}
-
-.serviceMessage {
-  width: max-content;
+.image { display: block; width: 100%; height: auto; }
+.content {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 58%;
   display: flex;
-  align-items: center;
-  gap: 0.6em;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1rem, 7vw, 7rem);
+  padding-right: 0.5rem;
+  color: #fff;
+}
+.content h2 {
   margin: 0;
-  font-size: clamp(1rem, 2vw, 1.75rem);
-  font-weight: 900;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.shimmer {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 3.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.25;
   font-variant-numeric: lining-nums;
-  color: #fff5c2;
-  background: linear-gradient(110deg, #ffe45c 15%, #fff 35%, #fff5c2 45%, #ffe45c 65%);
-  background-size: 250% 100%;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: service-shimmer 4s ease-in-out infinite;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 40%);
 }
-
-.sparkle {
-  color: #fff5c2;
-  text-shadow: 0 0 6px #ffdc70;
-  animation: service-sparkle 3s ease-in-out infinite alternate;
-}
-.sparkle:last-child { animation-delay: -1.5s; }
-
-@keyframes service-shimmer {
-  from { background-position: 100% 50%; }
-  to { background-position: 0% 50%; }
-}
-@keyframes service-sparkle {
-  from { opacity: 0.6; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1.1); }
-}
-
-@keyframes service-scroll {
-  from { transform: translateX(100cqw); }
-  to { transform: translateX(-100%); }
-}
-
-@media (max-width: 639px) {
-  .serviceTrack { animation-duration: 14s; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .serviceTrack { animation: none; margin-inline: auto; }
-  .shimmer, .sparkle { animation: none; }
-  .serviceMessage { margin-inline: auto; transform: none; }
-}
+.rule { width: clamp(2.5rem, 7vw, 5.5rem); height: 2px; margin-top: clamp(0.75rem, 3vw, 2.5rem); background: #d5aa64; }
+@keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero { animation: none; } }

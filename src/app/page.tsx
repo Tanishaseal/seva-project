@@ -1,22 +1,15 @@
-import { Playfair_Display } from "next/font/google";
-import { PhotoCarousel } from "@/components/home/PhotoCarousel";
+import Image from "next/image";
+import banner from "../../public/home-service-banner.png";
 import styles from "./page.module.css";
-
-const serviceFont = Playfair_Display({ subsets: ["latin"], weight: "900", display: "swap" });
 
 export default function Home() {
   return (
-    <>
-      <PhotoCarousel />
-      <div className={styles.serviceStrip}>
-        <div className={styles.serviceTrack}>
-          <p className={`${styles.serviceMessage} ${serviceFont.className}`}>
-            <span className={styles.sparkle} aria-hidden="true">✦</span>
-            <span className={styles.shimmer}>53 YEARS OF SERVICE TO THE SOCIETY</span>
-            <span className={styles.sparkle} aria-hidden="true">✦</span>
-          </p>
-        </div>
+    <section className={styles.hero} aria-labelledby="service-heading">
+      <Image src={banner} alt="Sri Ajay Kumar Das" preload sizes="100vw" className={styles.image} />
+      <div className={styles.content}>
+        <h2 id="service-heading">53 Years of Service<br />to the Society</h2>
+        <span className={styles.rule} aria-hidden="true" />
       </div>
-    </>
+    </section>
   );
 }

@@ -1,5 +1,4 @@
 import { Playfair_Display } from "next/font/google";
-import { AboutUs } from "@/components/home/AboutUs";
 import { PhotoCarousel } from "@/components/home/PhotoCarousel";
 import styles from "./page.module.css";
 
@@ -18,7 +17,6 @@ export default function Home() {
           </p>
         </div>
       </div>
-      <AboutUs />
     </>
   );
 }

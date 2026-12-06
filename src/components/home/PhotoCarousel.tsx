@@ -21,18 +21,14 @@ const photos = [
   alt,
 }));
 
-// Clones at both ends keep the last-to-first transition moving in the same direction.
-const slides = [photos[photos.length - 1], ...photos, photos[0]];
 const INTERVAL_MS = 3000;
-const TRANSITION_MS = 600;
 
 export function PhotoCarousel() {
-  const [position, setPosition] = useState({ index: 1, animate: false });
+  const [{ activeIndex, previousIndex }, setSlide] = useState({ activeIndex: 0, previousIndex: -1 });
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const moving = useRef(false);
+  const viewport = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const activeIndex = (position.index - 1 + photos.length) % photos.length;
   const playing = !hidden && !reducedMotion;
 
   useEffect(() => {
@@ -50,31 +46,14 @@ export function PhotoCarousel() {
   }, []);
 
   const move = useCallback((direction: number) => {
-    if (moving.current) return;
-    moving.current = !reducedMotion;
-    setPosition((current) => ({
-      index: reducedMotion
-        ? ((current.index - 1 + direction + photos.length) % photos.length) + 1
-        : current.index + direction,
-      animate: !reducedMotion,
-    }));
-  }, [reducedMotion]);
-
-  const finishTransition = useCallback(() => {
-    moving.current = false;
-    setPosition((current) => {
-      if (current.index === 0) return { index: photos.length, animate: false };
-      if (current.index === photos.length + 1) return { index: 1, animate: false };
-      return current;
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!position.animate) return;
-    // Also release the transition lock if the browser cancels transitionend.
-    const timeout = window.setTimeout(finishTransition, TRANSITION_MS + 80);
-    return () => window.clearTimeout(timeout);
-  }, [position, finishTransition]);
+    const slides = viewport.current?.children;
+    if (!slides || slides[activeIndex].getAnimations().some(animation => animation.playState === "running")) return;
+    const next = (activeIndex + direction + photos.length) % photos.length;
+    const image = slides[next].querySelector("img");
+    if (image?.complete && image.naturalWidth) {
+      setSlide({ activeIndex: next, previousIndex: activeIndex });
+    }
+  }, [activeIndex]);
 
   useEffect(() => {
     if (!playing) return;
@@ -101,6 +80,7 @@ export function PhotoCarousel() {
         Use the left and right arrow keys or swipe to change photos.
       </p>
       <div
+        ref={viewport}
         className={styles.viewport}
         onTouchStart={(event) => {
           const touch = event.touches[0];
@@ -118,50 +98,34 @@ export function PhotoCarousel() {
           }
         }}
       >
-        <div
-          className={styles.track}
-          style={{
-            transform: `translateX(-${position.index * 100}%)`,
-            transitionDuration: position.animate ? `${TRANSITION_MS}ms` : "0ms",
-          }}
-          onTransitionEnd={(event) => {
-            if (event.target === event.currentTarget && event.propertyName === "transform") {
-              finishTransition();
-            }
-          }}
-        >
-          {slides.map((photo, index) => {
-            const clone = index === 0 || index === slides.length - 1;
-            return (
-              <div
-                key={`${photo.src}-${index}`}
-                className={styles.slide}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index} of ${photos.length}`}
-                aria-hidden={clone || index !== activeIndex + 1}
-              >
-                <div className={styles.imageFrame}>
-                  <Image
-                    src={photo.src}
-                    onError={({ currentTarget }) => {
-                      if (currentTarget.getAttribute("src") !== photo.fallback) {
-                        currentTarget.src = photo.fallback;
-                      }
-                    }}
-                    alt={clone ? "" : photo.alt}
-                    fill
-                    unoptimized
-                    loading={Math.abs(index - position.index) <= 1 ? "eager" : "lazy"}
-                    fetchPriority={index === 1 ? "high" : "auto"}
-                    className={styles.image}
-                    draggable={false}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        {photos.map((photo, index) => (
+          <div
+            key={photo.src}
+            className={styles.slide}
+            data-previous={index === previousIndex}
+            data-fading={index === activeIndex && previousIndex >= 0}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${photos.length}`}
+            aria-hidden={index !== activeIndex}
+          >
+            <Image
+              src={photo.src}
+              onError={({ currentTarget }) => {
+                if (currentTarget.getAttribute("src") !== photo.fallback) {
+                  currentTarget.src = photo.fallback;
+                }
+              }}
+              alt={photo.alt}
+              fill
+              unoptimized
+              loading={index === 0 || index === (activeIndex + 1) % photos.length || index === (activeIndex + photos.length - 1) % photos.length ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              className={styles.image}
+              draggable={false}
+            />
+          </div>
+        ))}
       </div>
 
       <button

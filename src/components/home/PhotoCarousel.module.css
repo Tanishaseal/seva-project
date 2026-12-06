@@ -19,28 +19,30 @@
 }
 
 .viewport {
+  position: relative;
+  isolation: isolate;
   height: 100%;
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
 }
 
-.track {
-  display: flex;
-  height: 100%;
-  transition-property: transform;
-  transition-timing-function: ease-in-out;
-}
-
 .slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
-.imageFrame {
-  position: relative;
-  width: 100%;
-  height: 100%;
+/* Keep the outgoing photo underneath while the incoming photo fades over it. */
+.slide[data-previous="true"] { opacity: 1; z-index: 1; }
+.slide[aria-hidden="false"] { opacity: 1; z-index: 2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-fading="true"] { animation: crossfade 1.8s ease-in-out; }
+}
+
+@keyframes crossfade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .image {
@@ -93,8 +95,4 @@
 .arrow:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -5px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .track { transition: none; }
 }

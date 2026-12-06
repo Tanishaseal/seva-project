@@ -14,6 +14,7 @@ const photos = [
   { id: 8, alt: "A group displaying certificates at a meeting" },
   { id: 9, alt: "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony" },
   { id: 10, alt: "Representatives displaying documents at a community event" },
+  { id: 11, alt: "Two men holding up a document beside a display of awards" },
 ].map(({ id, alt }) => ({
   src: `/carousel/${id}.webp`,
   fallback: `/carousel/${id}.jpeg`,

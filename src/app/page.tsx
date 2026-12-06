@@ -12,7 +12,7 @@ export default function Home() {
     <section className={styles.hero} data-loaded={loaded} aria-labelledby="service-heading">
       <Image src={banner} alt="Sri Ajay Kumar Das" preload sizes="100vw" className={styles.image} onLoad={() => setLoaded(true)} />
       <div className={styles.content}>
-        <h2 id="service-heading">53 Years<span className={styles.mobileBreak}><br /></span><span className={styles.desktopSpace}> </span>of Service<br />to the Society</h2>
+        <h2 id="service-heading">Serving the community<br />since 1974</h2>
         <span className={styles.rule} aria-hidden="true" />
       </div>
     </section>

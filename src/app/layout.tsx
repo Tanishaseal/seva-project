@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { pageMetadata } from "@/config/metadata";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.seva-project.org"),
-  title: siteConfig.title,
-  description: siteConfig.description,
+  ...pageMetadata("/", siteConfig.title, siteConfig.description),
   icons: {
     icon: [
       { url: "/icon.png", sizes: "192x192", type: "image/png" },
@@ -28,36 +30,6 @@ export const metadata: Metadata = {
     apple: [
       { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
-  },
-  openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
-    url: "https://www.seva-project.org",
-    siteName: siteConfig.orgFullName,
-    images: [
-      {
-        url: "/logo.jpg",
-        width: 449,
-        height: 445,
-        alt: `${siteConfig.name} Logo`,
-        type: "image/jpeg",
-      },
-      {
-        url: "/logo.png",
-        width: 449,
-        height: 445,
-        alt: `${siteConfig.name} Logo`,
-        type: "image/png",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: ["/logo.jpg"],
   },
 };
 

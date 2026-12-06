@@ -7,14 +7,11 @@
   background: #302922;
 }
 .image { display: block; width: 100%; height: auto; }
-.mobileBreak { display: none; }
 @media (max-width: 767px) {
   .hero { aspect-ratio: 1.8; }
   .hero .image { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: right center; }
   .hero .content { width: 47%; padding: 1rem 0.25rem 1rem clamp(0.75rem, 4vw, 2rem); }
   .hero .content h2 { font-size: clamp(0.9375rem, 3.7vw, 1.75rem); line-height: 1.55; letter-spacing: 0.025em; word-spacing: 0.08em; }
-  .mobileBreak { display: inline; }
-  .desktopSpace { display: none; }
 }
 .content {
   position: absolute;
@@ -35,7 +32,6 @@
   line-height: 1.55;
   letter-spacing: 0.045em;
   word-spacing: 0.12em;
-  opacity: 0;
   font-variant-numeric: lining-nums;
   text-shadow: 0 2px 8px rgb(0 0 0 / 40%);
 }

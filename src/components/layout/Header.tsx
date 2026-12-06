@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { Oswald } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import styles from "./Header.module.css";
 import founderPortrait from "../../../public/dad-new.png";
 
-const oswald = Oswald({
+const oswald = localFont({
+  src: "../../../node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2",
   weight: "700",
-  subsets: ["latin"],
   display: "swap",
   variable: "--font-oswald",
 });

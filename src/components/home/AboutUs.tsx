@@ -6,13 +6,13 @@ export function AboutUs() {
     <section id="about-us" className={styles.section} aria-labelledby="about-us-heading">
       <div className={styles.layout}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Devoted in social services once 1974</p>
+          <p className={styles.eyebrow}>Serving the community since 1974</p>
           <h2 id="about-us-heading" className={styles.heading}>OUR JOURNEY</h2>
           <div className={styles.copy}>
             <p className={styles.lead}>
               Established in 1974, the Dakshin Kalikata Krira O Sanskriti Parishad,
               now known as <strong>&quot;Seva Pratishthan&quot;</strong>, has been
-              working tirelessly for over 53 years for the welfare of the backward,
+              working for the welfare of the backward,
               neglected and economically weaker people of society.
             </p>
             <p>

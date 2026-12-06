@@ -37,7 +37,7 @@
 }
 
 .image {
-  object-fit: scale-down;
+  object-fit: cover;
   object-position: 50% 50%;
 }
 

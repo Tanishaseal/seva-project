@@ -2,12 +2,16 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 464 / 275;
+  aspect-ratio: 464 / 270;
   flex-shrink: 0;
   overflow: hidden;
   border-top: 6px solid #7a0c0e;
   border-bottom: 6px solid #7a0c0e;
   background: #1c1917;
+}
+
+@media (max-width: 639px) {
+  .carousel { aspect-ratio: 464 / 290; }
 }
 
 .viewport {

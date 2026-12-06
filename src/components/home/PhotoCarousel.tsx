@@ -41,7 +41,7 @@ export function PhotoCarousel() {
   const moving = useRef(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const activeIndex = (position.index - 1 + photos.length) % photos.length;
-  const playing = !hidden;
+  const playing = !hidden && !reducedMotion;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -154,7 +154,7 @@ export function PhotoCarousel() {
                     src={photo.src}
                     alt={clone ? "" : photo.alt}
                     fill
-                    sizes="100vw"
+                    unoptimized
                     loading={Math.abs(index - position.index) <= 1 ? "eager" : "lazy"}
                     fetchPriority={index === 1 ? "high" : "auto"}
                     className={styles.image}

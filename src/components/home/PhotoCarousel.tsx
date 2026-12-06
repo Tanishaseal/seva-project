@@ -3,18 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./PhotoCarousel.module.css";
-import photo1 from "../../../public/carousel/1.jpeg";
-import photo2 from "../../../public/carousel/2.jpeg";
-import photo3 from "../../../public/carousel/3.jpeg";
-import photo4 from "../../../public/carousel/4.jpeg";
-import photo5 from "../../../public/carousel/5.jpeg";
-import photo6 from "../../../public/carousel/6.jpeg";
-import photo7 from "../../../public/carousel/7.jpeg";
-import photo8 from "../../../public/carousel/8.jpeg";
-import photo9 from "../../../public/carousel/9.jpeg";
-import photo10 from "../../../public/carousel/10.jpeg";
-
-const photoSources = [photo1, photo2, photo3, photo4, photo5, photo6, photo7, photo8, photo9, photo10];
 
 const photos = [
   "Guests presenting a bouquet at a formal gathering",
@@ -27,7 +15,11 @@ const photos = [
   "A group displaying certificates at a meeting",
   "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony",
   "Representatives displaying documents at a community event",
-].map((alt, index) => ({ src: photoSources[index], alt }));
+].map((alt, index) => ({
+  src: `/carousel/${index + 1}.webp`,
+  fallback: `/carousel/${index + 1}.jpeg`,
+  alt,
+}));
 
 // Clones at both ends keep the last-to-first transition moving in the same direction.
 const slides = [photos[photos.length - 1], ...photos, photos[0]];
@@ -142,7 +134,7 @@ export function PhotoCarousel() {
             const clone = index === 0 || index === slides.length - 1;
             return (
               <div
-                key={`${photo.src.src}-${index}`}
+                key={`${photo.src}-${index}`}
                 className={styles.slide}
                 role="group"
                 aria-roledescription="slide"
@@ -152,6 +144,11 @@ export function PhotoCarousel() {
                 <div className={styles.imageFrame}>
                   <Image
                     src={photo.src}
+                    onError={({ currentTarget }) => {
+                      if (currentTarget.getAttribute("src") !== photo.fallback) {
+                        currentTarget.src = photo.fallback;
+                      }
+                    }}
                     alt={clone ? "" : photo.alt}
                     fill
                     unoptimized

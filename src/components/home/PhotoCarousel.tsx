@@ -5,19 +5,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./PhotoCarousel.module.css";
 
 const photos = [
-  "Guests presenting a bouquet at a formal gathering",
-  "Representatives presenting documents at a meeting",
-  "Guests lighting a ceremonial lamp on a decorated stage",
-  "An award presentation at a community ceremony",
-  "A group receiving a framed award on stage",
-  "Participants lighting a lamp together at an event",
-  "An award presentation during a community programme",
-  "A group displaying certificates at a meeting",
-  "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony",
-  "Representatives displaying documents at a community event",
-].map((alt, index) => ({
-  src: `/carousel/${index + 1}.webp`,
-  fallback: `/carousel/${index + 1}.jpeg`,
+  { id: 1, alt: "Guests presenting a bouquet at a formal gathering" },
+  { id: 2, alt: "Representatives presenting documents at a meeting" },
+  { id: 3, alt: "Guests lighting a ceremonial lamp on a decorated stage" },
+  { id: 4, alt: "An award presentation at a community ceremony" },
+  { id: 5, alt: "A group receiving a framed award on stage" },
+  { id: 6, alt: "Participants lighting a lamp together at an event" },
+  { id: 8, alt: "A group displaying certificates at a meeting" },
+  { id: 9, alt: "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony" },
+  { id: 10, alt: "Representatives displaying documents at a community event" },
+].map(({ id, alt }) => ({
+  src: `/carousel/${id}.webp`,
+  fallback: `/carousel/${id}.jpeg`,
   alt,
 }));
 

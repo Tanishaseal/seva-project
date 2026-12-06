@@ -61,7 +61,7 @@
 }
 
 .arrow:hover {
-  background: rgb(0 0 0 / 70%);
+  background-color: rgb(0 0 0 / 70%);
 }
 
 .arrow svg {
@@ -72,6 +72,18 @@
 
 .previous { left: clamp(0.5rem, 2vw, 2rem); }
 .next { right: clamp(0.5rem, 2vw, 2rem); }
+
+@media (max-width: 639px) {
+  .arrow {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 6px solid transparent;
+    background-clip: padding-box;
+    border-radius: 10px;
+  }
+  .arrow svg { width: 20px; height: 20px; }
+}
 
 .carousel:focus-visible,
 .arrow:focus-visible {

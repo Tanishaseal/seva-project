@@ -15,7 +15,7 @@
 }
 
 @media (1024px <= width < 1536px) {
-  .carousel { height: 290px; aspect-ratio: auto; }
+  .carousel { aspect-ratio: 1351 / 290; }
 }
 
 .viewport {

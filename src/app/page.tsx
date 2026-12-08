@@ -14,7 +14,7 @@ export default function Home() {
     <div className={styles.serviceStrip}>
       <p className={styles.serviceMessage}>
         <span aria-hidden="true">✦</span>
-        53 of years to the society
+        53 years of service to the society
         <span aria-hidden="true">✦</span>
       </p>
     </div>

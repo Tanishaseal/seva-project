@@ -10,25 +10,27 @@ export function AboutUs() {
           <h2 id="about-us-heading" className={styles.heading}>OUR JOURNEY</h2>
           <div className={styles.copy}>
             <p className={styles.lead}>
-              Established in 1974, the Dakshin Kalikata Krira O Sanskriti Parishad,
-              now known as <strong>&quot;Seva Pratishthan&quot;</strong>, has been
-              working for the welfare of the backward,
-              neglected and economically weaker people of society.
+              DKKOSP, frequently referred to as <strong>SEVA PRATISTHAN</strong> nowadays,
+              was established single-handedly by Sri Ajoy Kumar Das way back in 1974.
+              The organization has been working tirelessly for the welfare of the
+              underprivileged and economically weaker section of society.
             </p>
             <p>
-              Under the leadership, dedication and inspiration of the founder,
-              <strong> Shri Ajay Kumar Das</strong>, and guided by the ideals of
-              Thakur, Maa and Swami Vivekananda, the institution has created its
-              own identity in the fields of education, health, sports, culture
-              and social service.
+              After the untimely demise of Ajoy in 2023, his most able successor,
+              Sri Sebabrata Das, took up the baton and of late has been offered
+              a bunch of new projects to be executed in collaboration with the
+              State Government and universities.
             </p>
             <p>
-              With the aim of further strengthening and expanding this stream of
-              social welfare and all-round development, we have now undertaken
-              <strong> some important projects</strong>. The main objective of
-              these projects is to build an advanced and humane society through
-              rural development, expansion of education, skill enhancement,
-              employment generation, health services and economic self-reliance.
+              The organization thankfully acknowledges the generous support of the
+              honourable sponsors and well-wishers in these projects, without which
+              the projects could never have been initiated. Yet there is a long way
+              to go, and the organization is working hard on it.
+            </p>
+            <p>
+              These projects will provide training to youngsters with a promise to
+              provide jobs to all successful candidates. The projects are briefly
+              narrated below:
             </p>
           </div>
         </div>

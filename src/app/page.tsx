@@ -11,6 +11,13 @@ export default function Home() {
   return (
     <>
     <PhotoCarousel />
+    <div className={styles.serviceStrip}>
+      <p className={styles.serviceMessage}>
+        <span aria-hidden="true">✦</span>
+        53 of years to the society
+        <span aria-hidden="true">✦</span>
+      </p>
+    </div>
     <section className={styles.hero} data-loaded={loaded} aria-labelledby="service-heading">
       <Image src={banner} alt="Sri Ajay Kumar Das" preload sizes="100vw" className={styles.image} onLoad={() => setLoaded(true)} />
       <div className={styles.content}>

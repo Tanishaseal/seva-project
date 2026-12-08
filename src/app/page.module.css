@@ -1,3 +1,37 @@
+.serviceStrip {
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #7a0c0e;
+  color: #dfb644;
+}
+.serviceMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  width: max-content;
+  margin: 0 auto;
+  padding-block: 0.45em;
+  font: 700 clamp(1rem, 1.7vw, 1.5rem)/1.4 Georgia, serif;
+}
+.serviceMessage span { color: #ffe096; }
+@media (prefers-reduced-motion: no-preference) {
+  .serviceMessage {
+    margin-inline: 0;
+    animation: scrollMessage 18s linear -9s infinite;
+  }
+  .serviceMessage span { animation: sparkle 2.4s ease-in-out infinite alternate; }
+  .serviceMessage span:last-child { animation-delay: -1.2s; }
+}
+@keyframes scrollMessage {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-100%); }
+}
+@keyframes sparkle {
+  from { opacity: 0.65; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+
 .hero {
   position: relative;
   width: 100%;

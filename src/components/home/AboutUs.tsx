@@ -11,7 +11,7 @@ export function AboutUs() {
           <div className={styles.copy}>
             <p className={styles.lead}>
               DKKOSP, frequently referred to as <strong>SEVA PRATISTHAN</strong> nowadays,
-              was established single-handedly by Sri Ajoy Kumar Das way back in 1974.
+              was established single-handedly by Sri Ajay Kumar Das, way back in 1974.
               The organization has been working tirelessly for the welfare of the
               underprivileged and economically weaker section of society.
             </p>

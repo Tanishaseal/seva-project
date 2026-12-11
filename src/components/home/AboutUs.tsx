@@ -10,22 +10,22 @@ export function AboutUs() {
           <h2 id="about-us-heading" className={styles.heading}>OUR JOURNEY</h2>
           <div className={styles.copy}>
             <p className={styles.lead}>
-              DKKOSP, frequently referred to as <strong>SEVA PRATISTHAN</strong> nowadays,
-              was established single-handedly by Sri Ajay Kumar Das, way back in 1974.
+              DKKOSP frequently referred to `as <strong>SEVA PRATISTHAN</strong>, now a days,
+              was established single handedly by Sri Ajoy Kumar Das, way back in 1974.
               The organization has been working tirelessly for the welfare of the
-              underprivileged and economically weaker section of society.
+              under-priviledged and economically weaker section of the society.
             </p>
             <p>
-              After the untimely demise of Ajoy in 2023, his most able successor,
-              Sri Sebabrata Das, took up the baton and of late has been offered
-              a bunch of new projects to be executed in collaboration with the
-              State Government and universities.
+              After the untimely demise of Ajoy in 2023 his most able successor
+              Sri Sebabrata Das took up the baton and off late has been offered with
+              a bunch of new projects, to be executed in collaboration with
+              State Govt. and Universities.
             </p>
             <p>
               The organization thankfully acknowledges the generous support of the
-              honourable sponsors and well-wishers in these projects, without which
-              the projects could never have been initiated. Yet there is a long way
-              to go, and the organization is working hard on it.
+              honourable sponsors and well wishers in these projects, without which
+              the poroject could never have been initiated. Yet there is a long way
+              to go and the ornization is working hard on it.
             </p>
             <p>
               These projects will provide training to youngsters with a promise to

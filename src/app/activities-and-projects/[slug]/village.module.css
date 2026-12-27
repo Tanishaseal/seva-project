@@ -24,8 +24,8 @@
 .intro {
   display: grid;
   grid-template-columns: 2fr 3fr;
-  gap: 4%;
-  align-items: center;
+  gap: .85rem 4%;
+  align-items: start;
 }
 
 .page .intro p { margin-top: 0; }
@@ -130,6 +130,9 @@
 }
 
 @media (min-width: 851px) {
+  .intro > header { display: contents; }
+  .intro .label { grid-column: 1 / -1; }
+  .intro h2 { margin-top: 0; }
   .classroom { grid-column: 1; grid-row: 1; }
 }
 

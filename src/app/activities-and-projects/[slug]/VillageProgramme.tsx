@@ -36,8 +36,6 @@ export function VillageProgramme() {
           ["grain", "Sacks of grain ready for distribution"],
           ["packing", "Volunteers weighing onions and potatoes for ration bags"],
           ["rations", "Volunteers handing out food to village residents"],
-          ["shelter", "Residents securing a tarpaulin over a thatched roof"],
-          ["road", "A woman walking along a village road reinforced with broken bricks"],
         ]} />
       </section>
 
@@ -66,10 +64,6 @@ export function VillageProgramme() {
         <Photos layout="classroom" images={[
           ["class", "Children studying together with books and slates in the temporary classroom"],
         ]} />
-        <Photos layout="gallery" images={[
-          ["meals", "Children sharing a mid-day meal outdoors"],
-          ["water", "Schoolchildren drinking water beside a storage tank"],
-        ]} />
       </section>
 
       <section className={styles.cream}>
@@ -86,13 +80,23 @@ export function VillageProgramme() {
             <h2>Social welfare</h2>
             <p>Apart from the regular developmental activities, we also undertake annual social welfare initiatives by distributing New Clothes among village children, women and elderly men before Durga Puja along with a box of sweets.</p>
           </div>
+          <Photos layout="gallery" images={[
+            ["meals", "Children sharing a mid-day meal outdoors"],
+            ["water", "Schoolchildren drinking water beside a storage tank"],
+          ]} />
         </div>
       </section>
 
-      <section className={styles.vision}>
-        <div className={styles.label}>Our long-term vision</div>
-        <h2>A self-reliant, sustainable model village</h2>
-        <p>These collective efforts reflect our commitment to education, agricultural and infrastructural development, livelihood generation and social welfare, with the long-term vision of a self-reliant and sustainable Model Village.</p>
+      <section className={styles.row}>
+        <div className={styles.vision}>
+          <div className={styles.label}>Our long-term vision</div>
+          <h2>A self-reliant, sustainable model village</h2>
+          <p>These collective efforts reflect our commitment to education, agricultural and infrastructural development, livelihood generation and social welfare, with the long-term vision of a self-reliant and sustainable Model Village.</p>
+        </div>
+        <Photos layout="gallery" images={[
+          ["shelter", "Residents securing a tarpaulin over a thatched roof"],
+          ["road", "A woman walking along a village road reinforced with broken bricks"],
+        ]} />
       </section>
     </article>
   );

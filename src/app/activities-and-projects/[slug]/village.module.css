@@ -6,7 +6,7 @@
   line-height: 1.75;
 }
 
-.row, .vision {
+.row {
   width: min(92%, 84rem);
   margin-inline: auto;
   padding-block: clamp(3rem, 5.5vw, 5rem);
@@ -35,7 +35,7 @@
 .hero { background: linear-gradient(110deg, #fffcf5, #fbf0dd); }
 .sage { background: #eff6ef; }
 .cream { background: #fdf6eb; }
-.vision { text-align: center; max-width: 44rem; }
+.vision { grid-column: 1 / -1; margin-inline: auto; text-align: center; max-width: 44rem; }
 .vision .label { justify-content: center; }
 
 .label {

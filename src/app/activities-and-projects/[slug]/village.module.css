@@ -7,7 +7,7 @@
 }
 
 .row, .vision {
-  width: min(90%, 74rem);
+  width: min(92%, 84rem);
   margin-inline: auto;
   padding-block: clamp(3rem, 5.5vw, 5rem);
 }
@@ -16,8 +16,21 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 6%;
+  gap: 2rem 4%;
 }
+
+.intro, .gallery, .infrastructure, .center { grid-column: 1 / -1; }
+
+.intro {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4%;
+  align-items: center;
+}
+
+.page .intro p { margin-top: 0; }
+.center { max-width: 48rem; margin-inline: auto; text-align: center; }
+.center .label { justify-content: center; }
 
 .hero { background: linear-gradient(110deg, #fffcf5, #fbf0dd); }
 .sage { background: #eff6ef; }
@@ -59,7 +72,7 @@
 
 .photos {
   display: grid;
-  gap: clamp(.45rem, .9vw, .8rem);
+  gap: clamp(1rem, 2vw, 2rem);
   width: 100%;
 }
 
@@ -78,30 +91,23 @@
   box-shadow: 10px 10px #eacb91, 0 18px 32px #60392320;
 }
 
-.relief {
-  aspect-ratio: 1.25;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
-}
-
-.relief > button:first-child { grid-area: span 2 / span 2; }
-.school { aspect-ratio: 1.1; grid-template: 1fr 1fr / 1fr 1fr; }
-.school > button:first-child { grid-row: span 2; }
-.water { aspect-ratio: 1.6; grid-template-columns: 1.6fr 1fr; }
-.water > button:last-of-type img { object-position: center 70%; }
-.farming { aspect-ratio: 1.15; grid-template-rows: 1fr 1fr; }
-.farming img { object-position: center 39%; }
+.gallery, .infrastructure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery > button { aspect-ratio: 4 / 3; }
+.classroom { aspect-ratio: 4 / 5; }
+.infrastructure > button { aspect-ratio: 1; }
+.infrastructure > button:last-of-type img { object-position: center 75%; }
 
 .viewer {
   position: fixed;
   margin: auto;
-  width: min(94vw, 75rem);
+  width: min(94vw, 90rem);
   color: white;
   background: transparent;
   text-align: center;
 }
 
 .viewer::backdrop { background: rgb(15 18 16 / 94%); }
-.full { position: relative; height: 70dvh; }
+.full { position: relative; height: min(85dvh, 100dvh - 8rem); }
 .full img { object-fit: contain; }
 .viewer button {
   width: 44px;
@@ -124,15 +130,17 @@
 }
 
 @media (min-width: 851px) {
-  .page > .row .photos { grid-column: 1; grid-row: 1; }
+  .classroom { grid-column: 1; grid-row: 1; }
 }
 
 @media (max-width: 850px) {
-  .row { grid-template-columns: 1fr; gap: 2rem; max-width: 39rem; }
+  .row, .intro, .gallery, .infrastructure { grid-template-columns: 1fr; }
+  .intro { gap: 1rem; }
+  .classroom { aspect-ratio: 3 / 4; }
+  .infrastructure > button:last-of-type { aspect-ratio: 3 / 4; }
   .page h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
   .label { font-size: .7rem; letter-spacing: .09em; }
   .cover > button { box-shadow: 6px 6px #eacb91; }
-  .controls { font-size: .875rem; }
 }
 
 @keyframes reveal {
@@ -146,7 +154,7 @@
   .photos > button:hover img { transform: scale(1.035); }
 
   @supports (animation-timeline: view()) {
-    .page > .row, .sage .row, .cream .row, .vision {
+    .photos > button, .intro, .vision {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 25%;

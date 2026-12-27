@@ -15,7 +15,7 @@ export function VillageProgramme() {
               Purbagopalgunj, Sundarbans
             </div>
             <h1>Seva Rural &amp; Village Development Programme</h1>
-            <p>In late 2018, we began working with families in Purbagopalgunj, a village in Kultoli Block in the Sundarbans. Our patron, <strong>Dr. Chirantan Ghosh</strong>, inspired and guided us as we set out to improve living standards, promote education and raise social awareness.</p>
+            <p>Towards the end of 2018, our organization has undertaken a few developmental initiatives in the village – Purbagopalgunj, Kultoli Block under the Sundarbans with the objective of improving living standards, promoting education and creating social awareness of the villagers with the inspiration and overall guidance of <strong>Dr. Chirantan Ghosh</strong>, our Patron.</p>
           </div>
           <Photos layout="cover" images={[
             ["families", "Children and their families gather outdoors in Purbagopalgunj"],
@@ -27,8 +27,7 @@ export function VillageProgramme() {
         <div>
           <div className={styles.label}>Emergency relief</div>
           <h2>Supporting families through COVID-19 and Cyclone Amphan</h2>
-          <p>When the pandemic brought our development work to a halt in 2020, we distributed free rations and relief supplies to <strong>65 families</strong>, reaching around <strong>300 people</strong>.</p>
-          <p>Then Cyclone Amphan struck. Dr. Ghosh led and funded our emergency response. We supplied tarpaulins to protect homes and carried out urgent road repairs to reconnect the village.</p>
+          <p>The above Initiative came to a stall at the onset of the pandemic “Covid19“ in 2020. Free ration and relief were distributed among <strong>65 famlies</strong>, covering around <strong>300 people</strong> in the interim period. At this stage, the devastating toll of the cyclone “Amphan” added fuel to fire. Additional support along with infrastructural backup, like supply of turpoline and emergency road repair to restore connectivity had to be undertaken on emergency basis in the village, all with the initiative and financial support of Dr. Ghosh.</p>
         </div>
         <Photos layout="relief" images={[
           ["relief", "Families and volunteers with bags of relief supplies"],
@@ -45,9 +44,7 @@ export function VillageProgramme() {
           <div>
             <div className={styles.label}>Agriculture &amp; livelihoods</div>
             <h2>The Integrated Farming System</h2>
-            <p>We introduced the Integrated Farming System to help farmers become financially independent. We organised farmers into <strong>six groups</strong> and provided financial assistance through a revolving fund. The plan was to use repayments from each group to support more farmers.</p>
-            <p>The early results were encouraging. Difficulties in tracking repayments and recovering funds also showed us where we could improve transparency and accountability.</p>
-            <p>We are now planning six new groups for women in the village.</p>
+            <p>Subsequently, we introduced an Integrated Farming System, an agricultural support program to promote farmers&apos; financial independence. Under this initiative, farmers were organized into <strong>Six groups</strong> and provided with financial assistance through a Revolving Fund Model. The recovered capital was planned to, redistribute amongst other groups, creating opportunities for a wider section of the farmers. Despite some challenges in fund recovery and monitoring, the initiative has generated encouraging results and valuable experience for improving transparency and accountability. Currently we are going to create six new groups with Women of the village.</p>
           </div>
           <Photos layout="farming" images={[
             ["saplings", "Villagers holding saplings and tools for planting"],
@@ -60,9 +57,7 @@ export function VillageProgramme() {
         <div>
           <div className={styles.label}>Education &amp; nutrition</div>
           <h2>A free primary school in the village</h2>
-          <p>Education is central to rural development. Our free education centre for village children began in a small, temporary structure. Dr. Chirantan Ghosh introduced us to <strong>Prof. Sukumar Ghosh</strong>, whose financial support helped the school move into a permanent building.</p>
-          <p>We named the school <strong>Kamala Bala Ghosh and Basanta Kumar Ghosh Seva Shikkhan Kendra</strong> in honour of Prof. Ghosh’s parents. Many children have completed their primary studies here and gone on to secondary schools further away.</p>
-          <p>Dr. Ghosh also introduced us to <strong>Sri Debashish Chatterjee</strong>. Thanks to his financial support, students now enjoy nutritious mid-day meals.</p>
+          <p>Recognizing, education as a key pillar of rural development, we initiated a free Education Centre – primary phase, for village children. With the financial support of <strong>Prof. Sukumar Ghosh</strong> (introduced to us by <strong>Dr. Chirantan Ghosh</strong>) the school has gradually developed from a small temporary structure into a well-organized permanent building. The school has been named “<strong>Kamala Bala Ghosh and Basanta Kumar Ghosh Seva Shikkhan Kendra</strong>” after the names of the mother and father of Prof Sukumar Ghosh. Many children have completed their studies here and got enrolled in distant secondary schools. With the financial support of <strong>Sri Debashish Chatterjee</strong>, again introduced to us by Dr. Ghosh, nutritious mid-day meals have now been introduced for the students.</p>
         </div>
         <Photos layout="school" images={[
           ["class", "Children studying together with books and slates in the temporary classroom"],
@@ -76,7 +71,7 @@ export function VillageProgramme() {
           <div>
             <div className={styles.label}>Community life</div>
             <h2>Village infrastructure and social welfare</h2>
-            <p>Alongside our work on village roads and water storage, we celebrate Durga Puja with the community. Each year before the festival, we give new clothes and a box of sweets to children, women and elderly men in the village.</p>
+            <p>Apart from the regular developmental activities, we also undertake annual social welfare initiatives by distributing New Clothes among village children, women and elderly men before Durga Puja along with a box of sweets.</p>
           </div>
           <Photos layout="water" images={[
             ["rain", "Rainwater flowing from a rooftop collection system beside a storage tank"],
@@ -88,7 +83,7 @@ export function VillageProgramme() {
       <section className={styles.vision}>
         <div className={styles.label}>Our long-term vision</div>
         <h2>A self-reliant, sustainable model village</h2>
-        <p>Our work in education, agriculture, infrastructure, livelihoods and social welfare brings us closer to this goal for Purbagopalgunj.</p>
+        <p>These collective efforts reflect our commitment to education, agricultural and infrastructural development, livelihood generation and social welfare, with the long-term vision of a self-reliant and sustainable Model Village.</p>
       </section>
     </article>
   );

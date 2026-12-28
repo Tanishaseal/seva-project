@@ -5,17 +5,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./PhotoCarousel.module.css";
 
 const photos = [
-  { id: 1, alt: "Guests presenting a bouquet at a formal gathering" },
-  { id: 2, alt: "Representatives presenting documents at a meeting" },
-  { id: 3, alt: "Guests lighting a ceremonial lamp on a decorated stage" },
-  { id: 4, alt: "An award presentation at a community ceremony" },
-  { id: 5, alt: "A group receiving a framed award on stage" },
-  { id: 6, alt: "Participants lighting a lamp together at an event" },
-  { id: 8, alt: "A group displaying certificates at a meeting" },
-  { id: 9, alt: "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony" },
-  { id: 10, alt: "Representatives displaying documents at a community event" },
-  { id: 11, alt: "Two men holding up a document beside a display of awards" },
-].map(({ id, alt }) => ({
+  { id: 1, focusY: 8, alt: "Guests presenting a bouquet at a formal gathering" },
+  { id: 2, focusY: 15, alt: "Representatives presenting documents at a meeting" },
+  { id: 3, focusY: 22, alt: "Guests lighting a ceremonial lamp on a decorated stage" },
+  { id: 4, focusY: 32, alt: "An award presentation at a community ceremony" },
+  { id: 5, focusY: 20, alt: "A group receiving a framed award on stage" },
+  { id: 6, focusY: 7, alt: "Participants lighting a lamp together at an event" },
+  { id: 8, focusY: 30, alt: "A group displaying certificates at a meeting" },
+  { id: 9, focusY: 17, alt: "Recipients displaying certificates at the Swami Vivekananda Seva Excellence Award ceremony" },
+  { id: 10, focusY: 23, alt: "Representatives displaying documents at a community event" },
+  { id: 11, focusY: 0, alt: "Two men holding up a document beside a display of awards" },
+].map(({ id, alt, focusY }) => ({
+  focusY,
   src: `/carousel/${id}.webp`,
   fallback: `/carousel/${id}.jpeg`,
   alt,
@@ -122,6 +123,7 @@ export function PhotoCarousel() {
               loading={index === 0 || index === (activeIndex + 1) % photos.length || index === (activeIndex + photos.length - 1) % photos.length ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "auto"}
               className={styles.image}
+              style={{ objectPosition: `50% ${photo.focusY}%` }}
               draggable={false}
             />
           </div>

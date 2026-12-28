@@ -12,9 +12,9 @@ export function VillageProgramme() {
                 <path d="M18 9c0 5-8 13-8 13S2 14 2 9a8 8 0 1 1 16 0Z" />
                 <circle cx="10" cy="9" r="2.8" />
               </svg>
-              Purbagopalgunj, Sundarbans
+              Purbagopalgunj Village, Kaikholi-Kultoli Sundarban
             </div>
-            <h1>Seva Rural &amp; Village Development Programme</h1>
+            <h1>Seva Rural &amp; Village Development Program</h1>
             <p>Towards the end of 2018, our organization has undertaken a few developmental initiatives in the village – Purbagopalgunj Village, Kaikholi-Kultoli Sundarban, with the objective of improving living standards, promoting education and creating social awareness of the villagers with the inspiration and overall guidance of <strong>Dr. Chirantan Ghosh</strong>, our Patron.</p>
           </div>
           <Photos layout="cover" images={[

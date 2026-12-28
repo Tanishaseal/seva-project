@@ -1,13 +1,13 @@
 import { pageMetadata } from "@/config/metadata";
-import { UnderConstruction } from "@/components/construction/UnderConstruction";
+import { Gallery } from "./Gallery";
 import { siteConfig } from "@/config/site";
 
 export const metadata = pageMetadata(
   "/gallery",
   `Gallery | ${siteConfig.orgFullName}`,
-  `Gallery page for ${siteConfig.orgFullName} ${siteConfig.subName} - Website Under Construction.`,
+  "Explore photographs of Seva Pratishthan’s community gatherings, relief work, farming initiatives and health services.",
 );
 
 export default function GalleryPage() {
-  return <UnderConstruction brandName="Gallery" />;
+  return <Gallery />;
 }

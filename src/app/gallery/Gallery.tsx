@@ -5,43 +5,32 @@ import { useRef, useState } from "react";
 import { photos } from "./photos";
 import styles from "./gallery.module.css";
 
-const categories = ["All photos", ...new Set(photos.map(photo => photo.category))];
-
 export function Gallery() {
-  const [category, setCategory] = useState(categories[0]);
   const [index, setIndex] = useState<number | null>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const items = category === categories[0] ? photos : photos.filter(photo => photo.category === category);
-  const current = index === null ? null : items[index];
+  const current = index === null ? null : photos[index];
 
   function step(direction: number) {
-    setIndex(i => i === null ? null : (i + direction + items.length) % items.length);
+    setIndex(i => i === null ? null : (i + direction + photos.length) % photos.length);
   }
 
   return (
     <section className={styles.gallery}>
       <h1>Photo Gallery</h1>
-      <div className={styles.filters} role="group" aria-label="Filter photographs">
-        {categories.map(name => (
-          <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)}>
-            {name}
-          </button>
-        ))}
-      </div>
       <div className={styles.grid}>
-        {items.map(({ image, alt, position }, i) => (
-            <button key={image.src} className={styles.tile}
-              aria-label={`Enlarge photograph: ${alt}`}
-              onClick={() => {
-                setIndex(i);
-                viewer.current?.showModal();
-              }}>
-              <Image src={image} alt={alt} fill placeholder="blur"
-                style={{ objectPosition: position }}
-                loading={i === 0 ? "eager" : "lazy"}
-                sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, (max-width: 1530px) 31vw, 460px" />
-            </button>
+        {photos.map(({ image, alt, position }, i) => (
+          <button key={image.src} className={styles.tile}
+            aria-label={`Enlarge photograph: ${alt}`}
+            onClick={() => {
+              setIndex(i);
+              viewer.current?.showModal();
+            }}>
+            <Image src={image} alt={alt} fill placeholder="blur"
+              style={{ objectPosition: position }}
+              loading={i === 0 ? "eager" : "lazy"}
+              sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, (max-width: 1530px) 31vw, 460px" />
+          </button>
         ))}
       </div>
       <dialog ref={viewer} className={styles.viewer} aria-label="Photo viewer"
@@ -67,7 +56,7 @@ export function Gallery() {
         <div className={styles.frame} aria-live="polite">
           {current && <Image key={current.image.src} src={current.image} alt={current.alt} fill unoptimized loading="eager" />}
         </div>
-        {items.length > 1 && (
+        {photos.length > 1 && (
           <div className={styles.controls}>
             <button aria-label="Previous photograph" onClick={() => step(-1)}>←</button>
             <button aria-label="Next photograph" onClick={() => step(1)}>→</button>

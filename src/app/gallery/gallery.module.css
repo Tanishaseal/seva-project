@@ -21,39 +21,15 @@
   background: #c09244;
 }
 
-.filters, .controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-}
-
-.filters { margin: 1.5rem auto 2rem; }
 .gallery button { cursor: pointer; }
 .gallery button:focus-visible { outline: 3px solid #ae7829; outline-offset: 3px; }
-.filters button {
-  padding: .6rem 1.15rem;
-  min-height: 44px;
-  color: #633a30;
-  border: 1px solid #e7d7c4;
-  border-radius: 2rem;
-  background: white;
-  font-size: .95rem;
-  font-weight: 500;
-}
-.filters button:hover { background: #f5e9da; }
-.filters button[aria-pressed="true"] {
-  color: white;
-  border-color: #791c20;
-  background: #791c20;
-}
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 1.6vw, 1.5rem);
   max-width: 88rem;
-  margin: auto;
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
 }
 
 .tile {
@@ -93,6 +69,7 @@
 .viewer button:hover { background: #791c20; }
 .close { position: absolute; top: 1rem; right: 1rem; z-index: 1; }
 .controls {
+  display: flex;
   position: absolute;
   inset: 50% 1rem auto;
   transform: translateY(-50%);
@@ -110,18 +87,8 @@
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 680px) {
-  .filters { margin: 1rem auto 1.5rem; gap: .5rem; }
-  .filters button { font-size: .875rem; padding: .45rem .75rem; }
-}
-
 @media (max-width: 600px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .filters { max-width: 24rem; }
-}
-
-@media (max-width: 380px) {
-  .filters button { padding-inline: .5rem; font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import styles from "./Header.module.css";
 import founderPortrait from "../../../public/dad-new.png";
+import logo from "../../../public/logo.png";
 
 const oswald = localFont({
   src: "../../../node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2",
@@ -27,10 +28,8 @@ export function Header() {
         <div className={styles.bannerContent}>
           <div className={`${styles.medallion} ${styles.logoFrame}`}>
             <Image
-              src="/logo.png"
+              src={logo}
               alt="Seva Pratishthan logo"
-              width={449}
-              height={510}
               sizes="(max-width: 375px) 60px, (max-width: 550px) 16vw, (max-width: 639px) 88px, (max-width: 752px) 17vw, 128px"
               preload
               quality={95}

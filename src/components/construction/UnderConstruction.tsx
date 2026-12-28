@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import logo from "../../../public/logo.png";
 import { siteConfig } from "@/config/site";
 
 interface UnderConstructionProps {
@@ -45,10 +46,9 @@ export function UnderConstruction({
         <div className="mt-8 flex justify-center sm:mt-10">
           <div className="group relative flex items-center justify-center rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xl shadow-slate-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-slate-300/60 sm:p-8">
             <Image
-              src="/seva-logo.png"
-              alt="Seva folded-hands emblem"
-              width={260}
-              height={260}
+              src={logo}
+              alt="Seva Pratishthan logo"
+              sizes="(max-width: 639px) 176px, (max-width: 767px) 224px, 256px"
               preload
               quality={100}
               className="h-auto w-44 object-contain transition-transform duration-300 group-hover:scale-105 sm:w-56 md:w-64"

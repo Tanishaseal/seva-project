@@ -13,15 +13,15 @@ export function pageMetadata(path: string, title: string, description: string): 
       images: [
         {
           url: "/logo.jpg",
-          width: 449,
-          height: 445,
+          width: 1280,
+          height: 1254,
           alt: `${siteConfig.name} Logo`,
           type: "image/jpeg",
         },
         {
           url: "/logo.png",
-          width: 449,
-          height: 445,
+          width: 1280,
+          height: 1254,
           alt: `${siteConfig.name} Logo`,
           type: "image/png",
         },

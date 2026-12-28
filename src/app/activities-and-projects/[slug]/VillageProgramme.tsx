@@ -15,7 +15,7 @@ export function VillageProgramme() {
               Purbagopalgunj, Sundarbans
             </div>
             <h1>Seva Rural &amp; Village Development Programme</h1>
-            <p>Towards the end of 2018, our organization has undertaken a few developmental initiatives in the village – Purbagopalgunj, Kultoli Block under the Sundarbans with the objective of improving living standards, promoting education and creating social awareness of the villagers with the inspiration and overall guidance of <strong>Dr. Chirantan Ghosh</strong>, our Patron.</p>
+            <p>Towards the end of 2018, our organization has undertaken a few developmental initiatives in the village – Purbagopalgunj Village, Kaikholi-Kultoli Sundarban, with the objective of improving living standards, promoting education and creating social awareness of the villagers with the inspiration and overall guidance of <strong>Dr. Chirantan Ghosh</strong>, our Patron.</p>
           </div>
           <Photos layout="cover" images={[
             ["families", "Children and their families gather outdoors in Purbagopalgunj"],

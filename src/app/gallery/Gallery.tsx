@@ -30,22 +30,19 @@ export function Gallery() {
         ))}
       </div>
       <div className={styles.grid}>
-        {items.map(({ image, alt }, i) => {
-          const ratio = image.width / image.height;
-          return (
+        {items.map(({ image, alt, position }, i) => (
             <button key={image.src} className={styles.tile}
-              style={{ aspectRatio: ratio, flexGrow: ratio, flexBasis: `${ratio * 15.5}cqw` }}
               aria-label={`Enlarge photograph: ${alt}`}
               onClick={() => {
                 setIndex(i);
                 viewer.current?.showModal();
               }}>
               <Image src={image} alt={alt} fill placeholder="blur"
+                style={{ objectPosition: position }}
                 loading={i === 0 ? "eager" : "lazy"}
-                sizes="(max-width: 640px) 94vw, (max-width: 1050px) 70vw, 50vw" />
+                sizes="(max-width: 600px) 92vw, (max-width: 1024px) 46vw, (max-width: 1530px) 31vw, 460px" />
             </button>
-          );
-        })}
+        ))}
       </div>
       <dialog ref={viewer} className={styles.viewer} aria-label="Photo viewer"
         onClose={() => setIndex(null)}

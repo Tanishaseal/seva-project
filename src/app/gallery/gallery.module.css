@@ -2,7 +2,6 @@
   width: 100%;
   padding: clamp(2rem, 3.5vw, 3.5rem) 4% 5rem;
   background: linear-gradient(#fff9ef, #fff 36rem);
-  container-type: inline-size;
 }
 
 .gallery h1 {
@@ -50,12 +49,11 @@
 }
 
 .grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: clamp(.75rem, 1.3vw, 1.25rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
   max-width: 88rem;
   margin: auto;
-  container-type: inline-size;
 }
 
 .tile {
@@ -63,8 +61,8 @@
   overflow: hidden;
   border-radius: .9rem;
   background: #efe9df;
-  max-height: 30rem;
-  min-width: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
 }
 .gallery .tile { cursor: zoom-in; }
 .tile img { object-fit: cover; }
@@ -108,10 +106,22 @@
   .controls { inset: auto 0 1rem; transform: none; justify-content: center; gap: 1.5rem; }
 }
 
-@media (max-width: 640px) {
-  .filters { margin: 1rem auto 1.5rem; gap: .4rem; }
-  .filters button { font-size: .875rem; padding: .45rem .85rem; }
-  .tile { min-width: 100%; max-height: 115vw; }
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .filters { margin: 1rem auto 1.5rem; gap: .5rem; }
+  .filters button { font-size: .875rem; padding: .45rem .75rem; }
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .filters { max-width: 24rem; }
+}
+
+@media (max-width: 380px) {
+  .filters button { padding-inline: .5rem; font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

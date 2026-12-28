@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import { contact } from "@/config/contact";
+import { contact, whatsappUrl } from "@/config/contact";
 import styles from "./contact.module.css";
 
 // Before hydration, prevent the browser's native form submission from
@@ -48,7 +48,7 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
       fields.get("email"),
       phone,
     ].join("\n").trim();
-    if (contact.preview) {
+    if (!contact.email) {
       setFeedback("");
       setDraft(subject + "\n\n" + body);
       preview.current?.showModal();
@@ -104,8 +104,8 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
               onChange={e => e.target.setCustomValidity(e.target.value.trim() ? "" : "Please write a message.")} />
           </label>
           <div className={styles.actions}>
-            <button type="submit" disabled={!ready}>{contact.preview ? "Preview message" : "Open email app"} <span aria-hidden="true">→</span></button>
-            <p className={styles.note}>{contact.preview ? "Preview only. No message will be sent." : "Review and send your message in your email app."}</p>
+            <button type="submit" disabled={!ready}>{contact.email ? "Open email app" : "Preview message"} <span aria-hidden="true">→</span></button>
+            <p className={styles.note}>{contact.email ? "Review and send your message in your email app." : "Preview and copy your message, then paste it into WhatsApp."}</p>
           </div>
         </form>
       </div>
@@ -138,13 +138,14 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
 
       <dialog ref={preview} className={styles.preview} aria-labelledby="preview-title" onClose={() => setDraft("")}>
         <h2 id="preview-title">Message preview</h2>
-        <p className={styles.note}>This is a preview. Nothing has been sent.</p>
+        <p className={styles.note}>Nothing has been sent. Copy your message and paste it into WhatsApp to send it.</p>
         <p className={styles.draft}>{draft}</p>
         <div className={styles.actions}>
           <button type="button" onClick={() => preview.current?.close()}>Edit message</button>
           <button type="button" onClick={copyMessage}>Copy message</button>
         </div>
         <p className={styles.note} role="status">{feedback}</p>
+        <a className={styles.jump} href={whatsappUrl} target="_blank" rel="noopener noreferrer">Open WhatsApp ↗</a>
       </dialog>
     </>
   );

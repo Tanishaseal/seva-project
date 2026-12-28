@@ -25,9 +25,12 @@
 .gallery button:focus-visible { outline: 3px solid #ae7829; outline-offset: 3px; }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 1.6vw, 1.5rem);
+  --columns: 3;
+  --gap: clamp(1rem, 1.6vw, 1.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
   max-width: 88rem;
   margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
 }
@@ -37,7 +40,7 @@
   overflow: hidden;
   border-radius: .9rem;
   background: #efe9df;
-  width: 100%;
+  width: calc((100% + var(--gap)) / var(--columns) - var(--gap));
   aspect-ratio: 3 / 2;
 }
 .gallery .tile { cursor: zoom-in; }
@@ -84,11 +87,11 @@
 }
 
 @media (max-width: 1024px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { --columns: 2; }
 }
 
 @media (max-width: 600px) {
-  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid { --columns: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

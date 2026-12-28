@@ -48,7 +48,7 @@ export const photos = [
   { image: farmers, alt: "Five men standing beside a village pond" },
   { image: classroom, position: "50% 32%", alt: "Children studying together with books and slates in the temporary classroom" },
   { image: rain, alt: "Rainwater flowing from a rooftop collection system beside a storage tank" },
-  { image: digging, position: "50% 75%", alt: "A man digging beside concrete rings in the village" },
+  { image: digging, position: "50% 60%", alt: "A man digging beside concrete rings in the village" },
   { image: meals, alt: "Children sharing a mid-day meal outdoors" },
   { image: water, alt: "Schoolchildren drinking water beside a storage tank" },
   { image: shelter, position: "50% 10%", alt: "Residents securing a tarpaulin over a thatched roof" },

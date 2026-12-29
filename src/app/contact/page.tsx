@@ -59,6 +59,7 @@ export default function ContactPage() {
             </h2>
             <address>
               <strong>{campus.name}</strong>
+              {campus.building && <span className={styles.building}>{campus.building}</span>}
               {campus.address}
             </address>
           </article>

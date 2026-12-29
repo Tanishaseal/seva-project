@@ -56,6 +56,7 @@
   text-transform: uppercase;
 }
 .campuses address { font-style: normal; color: var(--muted); }
+.building { display: block; font-size: 1.125rem; font-weight: 600; color: var(--ink); }
 .campuses strong {
   display: block;
   margin: .85rem 0 .6rem;
@@ -110,9 +111,9 @@
 }
 .form { display: grid; gap: 1.2rem; scroll-margin: 1.25rem; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.15rem; }
-.page label, .page legend { min-width: 0; font-weight: 600; font-size: .94rem; }
+.page label { min-width: 0; font-weight: 600; font-size: .94rem; }
 .page small { font-size: .88em; font-weight: 400; color: var(--muted); }
-.form :is(input, select, textarea), .custom input {
+.form :is(input, select, textarea) {
   display: block;
   width: 100%;
   min-height: 3rem;
@@ -124,16 +125,7 @@
   border-radius: .6rem;
   font: 400 1rem/1.45 var(--font-geist-sans), sans-serif;
 }
-.form :is(input, textarea)::placeholder, .custom input::placeholder { color: #7b736c; }
-.summary {
-  color: var(--wine);
-  font-size: .94rem;
-  padding: .65rem .85rem;
-  border-left: 3px solid var(--gold);
-  background: #fff6e8;
-  overflow-wrap: anywhere;
-}
-.summary a { margin-left: .5rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.form :is(input, textarea)::placeholder { color: #7b736c; }
 .form textarea { resize: vertical; min-height: 6rem; }
 .actions { display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; }
 .actions p { flex: 1 1 12rem; }
@@ -169,27 +161,11 @@
 .giving { grid-column: 2; padding: clamp(1.75rem, 3.5vw, 3.35rem); }
 .giving h2 { color: #fffaf3; font-size: clamp(2rem, 3.2vw, 2.75rem); }
 .giving h2::after { background: #dfb660; }
-.giving fieldset { min-width: 0; margin-block: 1.25rem; }
-.giving legend { color: #f3daaa; }
-.amounts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .65rem; }
-.amounts label { position: relative; }
-.amounts input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-.amounts span {
-  display: grid;
-  min-height: 46px;
-  place-items: center;
-  border: 1px solid #bb8080;
-  border-radius: .6rem;
-  font-variant-numeric: tabular-nums;
-}
-.amounts input:hover + span { border-color: #fff9ea; }
-.amounts input:checked + span { color: #5c1314; background: #ffedc6; border-color: #ffedc6; }
-.amounts input:focus-visible + span, .giving button:focus-visible, .giving .custom input:focus-visible {
+.giving button:focus-visible {
   outline: 3px solid #ffe1a4;
   outline-offset: 3px;
 }
-.custom { display: block; margin-top: .85rem; }
-.giving button { background: #fffdf7; color: #681216; }
+.giving button { margin-top: 1.25rem; background: #fffdf7; color: #681216; }
 .giving button:hover { background: #ffedc6; }
 .giving .note { margin-top: .8rem; color: #f2d9cd; }
 .preview { margin: auto; width: min(92vw, 32rem); max-height: 90dvh; color: var(--ink); }
@@ -212,5 +188,4 @@
   .form, .giving, .preview { padding: 1.25rem; }
   .page button { width: 100%; padding-inline: .85rem; }
   .form .actions { text-align: center; }
-  .amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

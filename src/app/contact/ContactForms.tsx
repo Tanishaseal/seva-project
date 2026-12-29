@@ -10,23 +10,15 @@ const subscribe = () => () => {};
 const inBrowser = () => true;
 const onServer = () => false;
 
-const amounts = [500, 1000, 2500];
-const formatAmount = (value: number) => "₹" + value.toLocaleString("en-IN");
-
 export function ContactForms({ details, photo }: { details: ReactNode; photo: ReactNode }) {
   const ready = useSyncExternalStore(subscribe, inBrowser, onServer);
   const form = useRef<HTMLFormElement>(null);
   const preview = useRef<HTMLDialogElement>(null);
   const [topic, setTopic] = useState("General enquiry");
-  const [choice, setChoice] = useState<number | "other">(1000);
-  const [donation, setDonation] = useState("");
   const [draft, setDraft] = useState("");
   const [feedback, setFeedback] = useState("");
 
-  function requestDetails(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const amount = choice === "other" ? Number(new FormData(event.currentTarget).get("custom")) : choice;
-    setDonation(formatAmount(amount));
+  function requestDetails() {
     setTopic("Donation");
     const target = form.current;
     if (!target) return;
@@ -40,7 +32,6 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
     const phone = fields.get("phone")?.toString().trim();
-    const subject = topic === "Donation" && donation ? `Donation enquiry — ${donation}` : topic;
     const body = [
       fields.get("message")?.toString().trim(),
       "",
@@ -50,10 +41,10 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
     ].join("\n").trim();
     if (!contact.email) {
       setFeedback("");
-      setDraft(subject + "\n\n" + body);
+      setDraft(topic + "\n\n" + body);
       preview.current?.showModal();
     } else {
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`;
     }
   }
 
@@ -84,7 +75,7 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
               <input name="phone" type="tel" autoComplete="tel" placeholder="+91" maxLength={25} />
             </label>
             <label>Subject
-              <select value={topic} onChange={e => { setTopic(e.target.value); setDonation(""); }}>
+              <select value={topic} onChange={e => setTopic(e.target.value)}>
                 <option>General enquiry</option>
                 <option>Volunteering</option>
                 <option>Projects</option>
@@ -93,11 +84,6 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
               </select>
             </label>
           </div>
-          {topic === "Donation" && donation && (
-            <p role="status" className={styles.summary}>
-              Donation enquiry for {donation} <a href="#donate">Change amount</a>
-            </p>
-          )}
           <label>Message
             <textarea name="message" rows={4} maxLength={1200} required
               placeholder={topic === "Donation" ? "What would you like to know about donating?" : "How can we help?"}
@@ -112,28 +98,12 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
 
       <section className={styles.donate} id="donate" aria-labelledby="donate-title">
         {photo}
-        <form className={styles.giving} onSubmit={requestDetails}>
+        <div className={styles.giving}>
           <h2 id="donate-title">Donate to Seva</h2>
           <p>Your gift can support community meals, village health services and skills training for young people.</p>
-          <fieldset>
-            <legend>Choose a donation amount</legend>
-            <div className={styles.amounts}>
-              {[...amounts, "other" as const].map(amount => (
-                <label key={amount}>
-                  <input type="radio" name="amount" value={amount} checked={choice === amount} onChange={() => setChoice(amount)} />
-                  <span>{amount === "other" ? "Other" : formatAmount(amount)}</span>
-                </label>
-              ))}
-            </div>
-            {choice === "other" && (
-              <label className={styles.custom}>Amount in rupees
-                <input type="number" name="custom" min={1} step={1} max={99999999} inputMode="numeric" required placeholder="Enter an amount" />
-              </label>
-            )}
-          </fieldset>
-          <button type="submit" disabled={!ready}>Request donation details <span aria-hidden="true">↑</span></button>
-          <p className={styles.note}>This fills in the enquiry form above. No payment is taken.</p>
-        </form>
+          <button type="button" onClick={requestDetails} disabled={!ready}>Request donation details <span aria-hidden="true">↑</span></button>
+          <p className={styles.note}>This selects Donation in the enquiry form above. No payment is taken.</p>
+        </div>
       </section>
 
       <dialog ref={preview} className={styles.preview} aria-labelledby="preview-title" onClose={() => setDraft("")}>

@@ -7,12 +7,13 @@ export const contact = {
     {
       label: "Main Campus",
       name: "Seva Utsav Bhawan",
-      address: "Baishnabghata, Patuli Upanagari, Ward No. 101, Kolkata – 700084",
+      address: "Baishnabghata Patuli Upanagari, Ward No. 101, Kolkata – 700084",
     },
     {
       label: "Seva Sikhya Campus",
       name: "Ajay Kumar Das Seva Institute and Research Centre",
-      address: "AKT Seva Parishad Bhawan, Chakrobarty Abad, Hardah Gram Panchayat, Chowrasta, Uttarbhag, P.O. Chhayani, Baruipur, South 24 Parghanas, Kolkata – 743376",
+      building: "AKD Seva Parishad Bhawan",
+      address: "Chakrobarty Abad, Hardah Gram Panchayat, Chowrasta, Uttarbhag, P.O. Chhayani, Baruipur, South 24 Parganas, Kolkata – 743376",
     },
   ],
 };

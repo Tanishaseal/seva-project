@@ -19,7 +19,7 @@ export default function Home() {
       </p>
     </div>
     <section className={styles.hero} data-loaded={loaded} aria-labelledby="service-heading">
-      <Image src={banner} alt="Sri Ajay Kumar Das" preload sizes="100vw" className={styles.image} onLoad={() => setLoaded(true)} />
+      <Image src={banner} alt="Sri Ajay Kumar Das" placeholder="blur" sizes="100vw" className={styles.image} onLoad={() => setLoaded(true)} />
       <div className={styles.content}>
         <h2 id="service-heading">
           Serving the community{" "}

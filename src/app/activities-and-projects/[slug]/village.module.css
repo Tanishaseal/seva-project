@@ -107,6 +107,7 @@
 }
 
 .viewer::backdrop { background: rgb(15 18 16 / 94%); }
+:global(body):has(.viewer[open]) { overflow: hidden; }
 .full { position: relative; height: min(85dvh, 100dvh - 8rem); }
 .full img { object-fit: contain; }
 .viewer button {

@@ -59,7 +59,7 @@
 }
 .viewer::backdrop { background: rgb(19 15 12 / 95%); }
 :global(body):has(.viewer[open]) { overflow: hidden; }
-.frame { position: absolute; inset: 3% 6%; pointer-events: none; }
+.frame { position: absolute; inset: 3% 6%; }
 .frame img { object-fit: contain; }
 .viewer button {
   width: 48px;

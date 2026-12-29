@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
+import firstPhoto from "../../../public/carousel/1.webp";
 import styles from "./PhotoCarousel.module.css";
 
 const photos = [
@@ -24,13 +25,49 @@ const photos = [
 
 const INTERVAL_MS = 3000;
 
+type Status = "pending" | "fallback" | "ready" | "jpegReady" | "failed";
+type SlideState = {
+  activeIndex: number;
+  previousIndex: number;
+  target: number;
+  direction: number;
+  status: Status[];
+};
+type Action = { direction: number } | { index: number; status: Status };
+
+function updateSlide(state: SlideState, action: Action): SlideState {
+  const { activeIndex } = state;
+  const status = [...state.status];
+  const direction = "direction" in action ? action.direction : state.direction;
+  const next = (index: number) => (index + direction + photos.length) % photos.length;
+  let target = state.target;
+  if ("index" in action) {
+    status[action.index] = action.status;
+  } else {
+    target = next(target);
+  }
+
+  // Skip a slide only after both formats fail. Keep the current photo visible
+  // while the requested image loads, including after a manual click.
+  for (let i = 0; i < photos.length && status[target] === "failed"; i++) {
+    target = next(target);
+  }
+  if ((status[target] === "ready" || status[target] === "jpegReady") && target !== activeIndex) {
+    return { activeIndex: target, previousIndex: activeIndex, target, direction, status };
+  }
+  return { ...state, target, direction, status };
+}
+
 export function PhotoCarousel() {
-  const [{ activeIndex, previousIndex }, setSlide] = useState({ activeIndex: 0, previousIndex: -1 });
+  const [{ activeIndex, previousIndex, target, status }, dispatch] = useReducer(updateSlide, {
+    activeIndex: 0, previousIndex: -1, target: 0, direction: 1,
+    status: Array<Status>(photos.length).fill("pending"),
+  });
   const [hidden, setHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const viewport = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const playing = !hidden && !reducedMotion;
+  const unavailable = status.every(value => value === "failed");
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -46,21 +83,19 @@ export function PhotoCarousel() {
     };
   }, []);
 
-  const move = useCallback((direction: number) => {
-    const slides = viewport.current?.children;
-    if (!slides || slides[activeIndex].getAnimations().some(animation => animation.playState === "running")) return;
-    const next = (activeIndex + direction + photos.length) % photos.length;
-    const image = slides[next].querySelector("img");
-    if (image?.complete && image.naturalWidth) {
-      setSlide({ activeIndex: next, previousIndex: activeIndex });
-    }
-  }, [activeIndex]);
+  function move(direction: number) {
+    dispatch({ direction });
+  }
 
   useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => move(1), INTERVAL_MS);
+    if (!playing || unavailable) return;
+    const timer = window.setInterval(() => dispatch({ direction: 1 }), INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [playing, move]);
+  }, [playing, activeIndex, unavailable]);
+
+  if (unavailable) {
+    return <p className={styles.unavailable}>Photo highlights are unavailable. <a href="/gallery">View the gallery</a></p>;
+  }
 
   return (
     <section
@@ -81,8 +116,8 @@ export function PhotoCarousel() {
         Use the left and right arrow keys or swipe to change photos.
       </p>
       <div
-        ref={viewport}
         className={styles.viewport}
+        style={{ backgroundImage: `url("${firstPhoto.blurDataURL}")` }}
         onTouchStart={(event) => {
           const touch = event.touches[0];
           touchStart.current = { x: touch.clientX, y: touch.clientY };
@@ -99,35 +134,37 @@ export function PhotoCarousel() {
           }
         }}
       >
-        {photos.map((photo, index) => (
-          <div
-            key={photo.src}
-            className={styles.slide}
-            data-previous={index === previousIndex}
-            data-fading={index === activeIndex && previousIndex >= 0}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${photos.length}`}
-            aria-hidden={index !== activeIndex}
-          >
-            <Image
-              src={photo.src}
-              onError={({ currentTarget }) => {
-                if (currentTarget.getAttribute("src") !== photo.fallback) {
-                  currentTarget.src = photo.fallback;
-                }
-              }}
-              alt={photo.alt}
-              fill
-              unoptimized
-              loading={index === 0 || index === (activeIndex + 1) % photos.length || index === (activeIndex + photos.length - 1) % photos.length ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              className={styles.image}
-              style={{ objectPosition: `50% ${photo.focusY}%` }}
-              draggable={false}
-            />
-          </div>
-        ))}
+        {photos.map((photo, index) => {
+          const adjacent = index === (activeIndex + 1) % photos.length || index === (activeIndex + photos.length - 1) % photos.length;
+          const fallback = status[index] === "fallback" || status[index] === "jpegReady";
+          if (status[index] === "failed" || (status[index] === "pending" && index !== target && index !== activeIndex && !adjacent)) return null;
+          return (
+            <div
+              key={photo.src}
+              className={styles.slide}
+              data-previous={index === previousIndex}
+              data-fading={index === activeIndex && previousIndex >= 0}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${photos.length}`}
+              aria-hidden={index !== activeIndex}
+            >
+              <Image
+                src={fallback ? photo.fallback : photo.src}
+                onLoad={() => dispatch({ index, status: fallback ? "jpegReady" : "ready" })}
+                onError={() => dispatch({ index, status: fallback ? "failed" : "fallback" })}
+                alt={photo.alt}
+                fill
+                unoptimized
+                loading="eager"
+                fetchPriority={index === target ? "high" : "low"}
+                className={styles.image}
+                style={{ objectPosition: `50% ${photo.focusY}%` }}
+                draggable={false}
+              />
+            </div>
+          );
+        })}
       </div>
 
       <button

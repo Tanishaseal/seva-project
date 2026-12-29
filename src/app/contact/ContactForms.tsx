@@ -102,7 +102,6 @@ export function ContactForms({ details, photo }: { details: ReactNode; photo: Re
           <h2 id="donate-title">Donate to Seva</h2>
           <p>Your gift can support community meals, village health services and skills training for young people.</p>
           <button type="button" onClick={requestDetails} disabled={!ready}>Request donation details <span aria-hidden="true">↑</span></button>
-          <p className={styles.note}>This selects Donation in the enquiry form above. No payment is taken.</p>
         </div>
       </section>
 

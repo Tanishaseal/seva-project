@@ -167,7 +167,6 @@
 }
 .giving button { margin-top: 1.25rem; background: #fffdf7; color: #681216; }
 .giving button:hover { background: #ffedc6; }
-.giving .note { margin-top: .8rem; color: #f2d9cd; }
 .preview { margin: auto; width: min(92vw, 32rem); max-height: 90dvh; color: var(--ink); }
 .preview::backdrop { background: rgb(32 13 8 / 56%); }
 .preview .note { margin-top: .55rem; }
